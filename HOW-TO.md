@@ -33,14 +33,17 @@ lecture.
 
 ## 2. Présentation des TD
 
-Le fichier `td/slides/TD-Python-Machine-Learning.pptx` est un support PowerPoint
-16:9. Pour l'utiliser dans Google Slides, importer le fichier depuis **Fichier →
-Importer des diapositives** ou le téléverser sur Google Drive puis choisir
-**Ouvrir avec Google Slides**. Vérifier les polices et transitions après
-l'importation, car leur rendu peut varier selon le logiciel.
+Chaque dossier `td/tdNN-*` contient la présentation PowerPoint et le notebook
+de code de la même séance. Pour utiliser une présentation dans Google Slides,
+importer son fichier `.pptx` depuis **Fichier → Importer des diapositives** ou
+le téléverser sur Google Drive puis choisir **Ouvrir avec Google Slides**.
+Vérifier les polices et transitions après l'importation, car leur rendu peut
+varier selon le logiciel.
 
-Les notes du présentateur contiennent des indications pour l'enseignant; les
-diapositives comportent également un espace de notes pour les étudiants.
+Les notes du présentateur contiennent des indications pour l'enseignant; chaque
+diapositive comporte également un espace de notes pour les étudiants. Une
+présentation complète des 12 séances est aussi disponible dans
+`td/slides/TD-Python-Machine-Learning.pptx`.
 
 Pour reconstruire le PowerPoint :
 
@@ -49,9 +52,11 @@ python -m pip install -r td/slides/requirements.txt
 python td/slides/build_td_deck.py
 ```
 
-Le script écrit le fichier `.pptx` à côté de lui. La présentation utilise des
-transitions en fondu et une progression par étapes; elle ne dépend pas d'un
-service Google Slides.
+Le script reconstruit le fichier PowerPoint complet et les 12 paires de
+supports individuels (présentation et notebook). Les notebooks rassemblent les
+cellules de code des sources vidéo et retirent les sorties enregistrées. Les
+présentations utilisent des transitions en fondu et une progression par étapes;
+elles ne dépendent pas d'un service Google Slides.
 
 ## 3. Compiler les diapositives du CM
 

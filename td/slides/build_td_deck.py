@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Build an editable, speaker-notes-enabled PowerPoint deck for the course TDs."""
+"""Build course-wide and per-session TD presentations and notebooks."""
 
+import copy
+import json
 from pathlib import Path
+import re
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -13,6 +16,20 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).with_name("TD-Python-Machine-Learning.pptx")
+TD_SLUGS = [
+    "variables-fonctions",
+    "conditions-boucles",
+    "collections",
+    "modules-objets",
+    "numpy-indexation",
+    "calcul-statistiques",
+    "visualisation",
+    "pandas-exploration",
+    "series-temporelles",
+    "apprentissage-supervise",
+    "validation-pretraitement",
+    "apprentissage-non-supervise",
+]
 BLUE = RGBColor(18, 75, 119)
 CYAN = RGBColor(33, 133, 190)
 GOLD = RGBColor(225, 166, 35)
@@ -290,7 +307,7 @@ def add_base(prs, section, title, page):
     footer.fill.solid()
     footer.fill.fore_color.rgb = RGBColor(220, 228, 234)
     footer.line.fill.background()
-    add_text(slide, "PYTHON & MACHINE LEARNING  ·  SUPPORT DE TD", 0.66, 7.17, 7.0, 0.18, 8, MUTED)
+    add_text(slide, "PYTHON & MACHINE LEARNING (SUPPORT DE TD)", 0.66, 7.17, 7.0, 0.18, 8, MUTED)
     add_text(slide, f"{page:02d}", 11.9, 7.14, 0.65, 0.22, 9, MUTED, align=PP_ALIGN.RIGHT)
     add_fade_transition(slide)
     return slide
@@ -312,14 +329,12 @@ def add_bullets(slide, bullets, x=0.88, y=1.64, w=6.0, h=3.95, size=18):
     frame.margin_left = Inches(0.03)
     for i, item in enumerate(bullets):
         para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
-        para.text = item
+        para.text = f"({i + 1}) {item}"
         para.level = 0
         para.font.name = "Aptos"
         para.font.size = Pt(size)
         para.font.color.rgb = INK
         para.space_after = Pt(13)
-        para._pPr.insert(0, OxmlElement("a:buChar"))
-        para._pPr[0].set("char", "•")
 
 
 def add_diagram(slide, labels):
@@ -351,7 +366,7 @@ def add_cover(prs):
     add_text(slide, "TRAVAUX DIRIGÉS", 0.82, 0.75, 6.0, 0.4, 14, RGBColor(184, 224, 242), True)
     add_text(slide, "Python pour l'analyse\nde données et le\nmachine learning",
              0.82, 1.48, 10.9, 2.15, 32, WHITE, True)
-    add_text(slide, "12 séances · activités guidées · prise de notes intégrée",
+    add_text(slide, "12 séances (activités guidées et prise de notes intégrée)",
              0.87, 4.12, 10.6, 0.5, 17, WHITE)
     add_text(slide, "Support pédagogique à adapter par l'équipe enseignante",
              0.87, 6.55, 10.8, 0.36, 12, RGBColor(220, 235, 244))
@@ -360,7 +375,7 @@ def add_cover(prs):
 
 
 def add_session_intro(prs, index, session, page):
-    slide = add_base(prs, f"Séance {index:02d} · Objectif et modèle", session["title"], page)
+    slide = add_base(prs, f"Séance {index:02d} : Objectif et modèle", session["title"], page)
     add_text(slide, "À LA FIN DE CETTE SÉQUENCE", 0.87, 1.55, 5.5, 0.25, 10, CYAN, True)
     add_text(slide, session["goal"], 0.87, 1.92, 5.55, 0.94, 20, INK, True)
     add_text(slide, "Notions mobilisées", 0.9, 3.19, 5.4, 0.28, 12, MUTED, True)
@@ -380,13 +395,13 @@ def add_session_intro(prs, index, session, page):
 
 
 def add_activity(prs, index, session, page):
-    slide = add_base(prs, f"Séance {index:02d} · Activité guidée", "Consigne, étapes et production", page)
+    slide = add_base(prs, f"Séance {index:02d} : Activité guidée", "Consigne, étapes et production", page)
     add_text(slide, "À FAIRE EN BINÔME OU EN PETIT GROUPE", 0.88, 1.53, 7.0, 0.28, 10, CYAN, True)
     add_bullets(slide, session["activity"], x=0.9, y=1.94, w=7.1, h=3.72, size=17)
     add_card(slide, 8.35, 1.82, 4.15, 2.95, fill=LIGHT_BLUE, line=RGBColor(193, 218, 234))
     add_text(slide, "PRODUCTION ATTENDUE", 8.63, 2.10, 3.5, 0.27, 10, CYAN, True)
     add_text(slide, session["deliverable"], 8.63, 2.55, 3.53, 1.35, 18, BLUE, True)
-    add_text(slide, "Vérifier : résultat · justification · limite", 8.63, 4.2, 3.5, 0.38, 11, MUTED)
+    add_text(slide, "Vérifier (résultat, justification, limite)", 8.63, 4.2, 3.5, 0.38, 11, MUTED)
     add_note_area(slide, "Résultat observé / décision / question restante :")
     add_text(slide, "Notebook(s) : " + ", ".join(session["notebooks"]), 0.89, 5.69, 11.4, 0.23, 9, MUTED)
     add_notes(
@@ -399,20 +414,126 @@ def add_activity(prs, index, session, page):
     )
 
 
-def main():
+def add_notebook_cell(cell_type, source, cell_id):
+    return {
+        "cell_type": cell_type,
+        "id": cell_id,
+        "metadata": {},
+        "source": source.splitlines(keepends=True),
+        **({"execution_count": None, "outputs": []} if cell_type == "code" else {}),
+    }
+
+
+def build_td_notebook(index, session, folder):
+    notebook_path = folder / f"TD{index:02d}-code.ipynb"
+    colab_url = (
+        "https://colab.research.google.com/github/CNAM-ECE/machine-learning/"
+        f"blob/master/{notebook_path.relative_to(ROOT).as_posix()}"
+    )
+    cells = [
+        add_notebook_cell(
+            "markdown",
+            f"[![Ouvrir dans Google Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab_url})",
+            f"td{index:02d}-colab",
+        ),
+        add_notebook_cell(
+            "markdown",
+            f"# TD {index:02d} : {session['title']}\n\n"
+            f"**Objectif :** {session['goal']}\n\n"
+            "Ce notebook rassemble les supports de code associés aux vidéos "
+            "MachineLearnia. Exécuter les cellules dans l'ordre et compléter "
+            "les exercices avant de consulter les cellules de solution.\n\n"
+            "Les fichiers nécessaires sont dans `Dataset/`. Pour Google Colab, "
+            "suivre les instructions de `HOW-TO.md`.",
+            f"td{index:02d}-intro",
+        )
+    ]
+
+    for source_name in session["notebooks"]:
+        source_path = ROOT / source_name
+        if not source_path.is_file():
+            raise FileNotFoundError(f"TD source notebook not found: {source_path}")
+        source_notebook = json.loads(source_path.read_text(encoding="utf-8"))
+        cells.append(
+            add_notebook_cell(
+                "markdown",
+                f"## Ressource vidéo : {source_name}",
+                f"td{index:02d}-source-{len(cells):03d}",
+            )
+        )
+        for source_cell in source_notebook["cells"]:
+            text = "".join(source_cell.get("source", []))
+            if "colab.research.google.com/assets/colab-badge" in text:
+                continue
+            cell = copy.deepcopy(source_cell)
+            cell_id = f"td{index:02d}-cell-{len(cells):04d}"
+            cell["id"] = cell_id
+            cell["metadata"] = {
+                key: value
+                for key, value in cell.get("metadata", {}).items()
+                if key == "tags"
+            }
+            if cell["cell_type"] == "code":
+                cell["execution_count"] = None
+                cell["outputs"] = []
+            cells.append(cell)
+
+    notebook = {
+        "cells": cells,
+        "metadata": {
+            "colab": {"provenance": [], "toc_visible": True},
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            },
+            "language_info": {"name": "python"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+    notebook_path.write_text(
+        json.dumps(notebook, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    return notebook_path
+
+
+def configure_presentation():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
+    prs.core_properties.author = "CNAM-ECE (support pédagogique)"
+    return prs
+
+
+def build_session_presentation(index, session, folder):
+    prs = configure_presentation()
+    prs.core_properties.title = f"TD {index:02d} : {session['title']}"
+    prs.core_properties.subject = "Support de travaux dirigés avec notes pédagogiques"
+    add_session_intro(prs, index, session, 1)
+    add_activity(prs, index, session, 2)
+    path = folder / f"TD{index:02d}-slides.pptx"
+    prs.save(path)
+    return path
+
+
+def main():
+    prs = configure_presentation()
     prs.core_properties.title = "Python pour l'analyse de données et le machine learning — TD"
     prs.core_properties.subject = "Support universitaire de travaux dirigés avec notes pédagogiques"
-    prs.core_properties.author = "CNAM-ECE · support pédagogique"
     add_cover(prs)
     for index, session in enumerate(SESSIONS, start=1):
         page = 2 + (index - 1) * 2
         add_session_intro(prs, index, session, page)
         add_activity(prs, index, session, page + 1)
+        folder = ROOT / "td" / f"td{index:02d}-{TD_SLUGS[index - 1]}"
+        folder.mkdir(parents=True, exist_ok=True)
+        build_session_presentation(index, session, folder)
+        build_td_notebook(index, session, folder)
     prs.save(OUT)
     print(f"Created {OUT} ({len(prs.slides)} slides)")
+    print(f"Created per-session presentations and notebooks for {len(SESSIONS)} TDs")
 
 
 if __name__ == "__main__":

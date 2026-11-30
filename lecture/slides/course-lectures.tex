@@ -39,7 +39,7 @@
 
 \title[Python et apprentissage automatique]{Python pour l'analyse de données\\
 et l'apprentissage automatique}
-\subtitle{Cours magistral · 12 séances}
+\subtitle{Cours magistral : 12 séances}
 \author{Support pédagogique à adapter par l'équipe enseignante}
 \institute{CNAM-ECE}
 \date{}
@@ -70,9 +70,9 @@ et l'apprentissage automatique}
   \begin{center}
   \begin{tikzpicture}[seg/.style={draw,rounded corners,minimum height=1.15cm,
     align=center,font=\small}, node distance=0.08cm]
-    \node[seg,fill=blue!8,minimum width=5.8cm] (cm) {\textbf{Cours magistral}\\Concepts, hypothèses, exemples · 1 h 30};
+    \node[seg,fill=blue!8,minimum width=5.8cm] (cm) {\textbf{Cours magistral}\\Concepts, hypothèses, exemples (1 h 30)};
     \node[seg,fill=gray!12,minimum width=1.35cm,right=of cm] (pause) {Pause\\15 min};
-    \node[seg,fill=green!9,minimum width=5.1cm,right=of pause] (td) {\textbf{Travaux dirigés}\\Notebook, analyse, discussion · 1 h 15};
+    \node[seg,fill=green!9,minimum width=5.1cm,right=of pause] (td) {\textbf{Travaux dirigés}\\Notebook, analyse, discussion (1 h 15)};
   \end{tikzpicture}
   \end{center}
   \vspace{0.3cm}
@@ -82,8 +82,8 @@ et l'apprentissage automatique}
   \end{itemize}
 \end{frame}
 
-\section{Séance 1 · Python : valeurs et fonctions}
-\begin{frame}{1 · Variables, expressions et types}
+\section{Séance 1 : Python (valeurs et fonctions)}
+\begin{frame}{1 : Variables, expressions et types}
   \begin{itemize}
     \item Une variable associe un nom à une valeur; le type détermine les opérations définies.
     \item Distinguer égalité numérique et représentation : \texttt{3}, \texttt{3.0} et \texttt{"3"}.
@@ -91,7 +91,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{\texttt{prix\_total(prix, quantite)} retourne un montant numérique; les entrées et le type de sortie sont à préciser.}
 \end{frame}
-\begin{frame}{1 · Tester plutôt que deviner}
+\begin{frame}{1 : Tester plutôt que deviner}
   \keyidea{Pour une fonction, identifier les paramètres, la valeur retournée, les effets de bord et les cas limites.}
   \begin{enumerate}
     \item Tester un cas ordinaire et un cas limite.
@@ -101,8 +101,8 @@ et l'apprentissage automatique}
   \question{Que doit retourner une fonction si la quantité vaut zéro? La règle appartient au problème, pas à Python.}
 \end{frame}
 
-\section{Séance 2 · Contrôle et algorithmes}
-\begin{frame}{2 · Conditions et boucles}
+\section{Séance 2 : Contrôle et algorithmes}
+\begin{frame}{2 : Conditions et boucles}
   \begin{itemize}
     \item \texttt{if/elif/else} sélectionne une branche selon une condition booléenne.
     \item Une boucle \texttt{for} parcourt une séquence; \texttt{while} répète tant qu'une condition reste vraie.
@@ -110,7 +110,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Compter les valeurs positives d'une liste : préciser la condition, l'accumulateur et son invariant.}
 \end{frame}
-\begin{frame}{2 · Vérifier un algorithme}
+\begin{frame}{2 : Vérifier un algorithme}
   \keyidea{Raisonner sur les entrées, la terminaison, le résultat et les cas limites avant d'optimiser.}
   \begin{itemize}
     \item Tracer l'état des variables après chaque itération.
@@ -120,8 +120,8 @@ et l'apprentissage automatique}
   \question{Quelle condition garantit que la boucle termine?}
 \end{frame}
 
-\section{Séance 3 · Collections et transformations}
-\begin{frame}{3 · Séquences et dictionnaires}
+\section{Séance 3 : Collections et transformations}
+\begin{frame}{3 : Séquences et dictionnaires}
   \begin{itemize}
     \item Les listes sont ordonnées et modifiables; les tuples sont ordonnés et immuables.
     \item Un dictionnaire associe des clés uniques à des valeurs.
@@ -129,7 +129,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Pour compter des catégories, une clé représente une catégorie et sa valeur le compte courant.}
 \end{frame}
-\begin{frame}{3 · Comprendre une transformation}
+\begin{frame}{3 : Comprendre une transformation}
   \keyidea{Une compréhension exprime une transformation compacte; elle doit rester lisible et testable.}
   \begin{itemize}
     \item Séparer filtrage, transformation et agrégation.
@@ -139,8 +139,8 @@ et l'apprentissage automatique}
   \question{Quelle structure de données rend la recherche d'une valeur plus explicite?}
 \end{frame}
 
-\section{Séance 4 · Modules et objets}
-\begin{frame}{4 · Réutiliser et structurer le code}
+\section{Séance 4 : Modules et objets}
+\begin{frame}{4 : Réutiliser et structurer le code}
   \begin{itemize}
     \item Un module regroupe du code réutilisable; l'import rend ses fonctions disponibles.
     \item Une classe décrit un type d'objet; une instance contient un état.
@@ -148,7 +148,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Un objet \texttt{Stylo} peut décrire marque et couleur comme attributs, écrire et effacer comme méthodes.}
 \end{frame}
-\begin{frame}{4 · Choisir la bonne abstraction}
+\begin{frame}{4 : Choisir la bonne abstraction}
   \keyidea{Introduire une classe lorsque données et comportements forment une unité cohérente, pas pour chaque valeur.}
   \begin{itemize}
     \item Définir les invariants d'une instance.
@@ -158,8 +158,8 @@ et l'apprentissage automatique}
   \question{Quels changements d'état une méthode est-elle autorisée à effectuer?}
 \end{frame}
 
-\section{Séance 5 · NumPy : tableaux et sélection}
-\begin{frame}{5 · Représenter les données avec NumPy}
+\section{Séance 5 : NumPy (tableaux et sélection)}
+\begin{frame}{5 : Représenter les données avec NumPy}
   \begin{itemize}
     \item Un \texttt{ndarray} est un tableau homogène caractérisé par sa forme et son type.
     \item Les axes donnent un sens aux dimensions; la forme est un invariant utile.
@@ -167,7 +167,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Une matrice de forme $(n,p)$ représente $n$ observations et $p$ variables si cette convention est documentée.}
 \end{frame}
-\begin{frame}{5 · Indexer sans perdre le sens}
+\begin{frame}{5 : Indexer sans perdre le sens}
   \keyidea{Après chaque sélection, contrôler la forme obtenue et vérifier qu'elle correspond aux observations visées.}
   \begin{itemize}
     \item Distinguer indice, tranche, sélection booléenne et copie éventuelle.
@@ -177,8 +177,8 @@ et l'apprentissage automatique}
   \question{La sélection conserve-t-elle la dimension des observations?}
 \end{frame}
 
-\section{Séance 6 · Calcul numérique}
-\begin{frame}{6 · Statistiques et broadcasting}
+\section{Séance 6 : Calcul numérique}
+\begin{frame}{6 : Statistiques et broadcasting}
   \begin{itemize}
     \item Les statistiques résument une distribution; moyenne et médiane ne répondent pas aux mêmes sensibilités.
     \item Le broadcasting aligne des dimensions compatibles pour appliquer une opération élément par élément.
@@ -186,7 +186,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Centrer chaque variable : soustraire la moyenne calculée sur l'axe des observations, en documentant l'axe.}
 \end{frame}
-\begin{frame}{6 · Contrôler le calcul}
+\begin{frame}{6 : Contrôler le calcul}
   \keyidea{Vérifier unités, axes, dimensions et hypothèses; un calcul valide syntaxiquement peut être scientifiquement incohérent.}
   \begin{itemize}
     \item Contrôler les formes avant et après le broadcasting.
@@ -196,8 +196,8 @@ et l'apprentissage automatique}
   \question{Sur quel axe la moyenne est-elle calculée, et que signifie cet axe?}
 \end{frame}
 
-\section{Séance 7 · Visualisation}
-\begin{frame}{7 · Construire une figure lisible}
+\section{Séance 7 : Visualisation}
+\begin{frame}{7 : Construire une figure lisible}
   \begin{itemize}
     \item Une figure associe des données à des encodages visuels : position, longueur, couleur et forme.
     \item Choisir le graphique selon la question : distribution, comparaison, évolution ou relation.
@@ -205,7 +205,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Un nuage de points aide à examiner une relation entre deux variables quantitatives, sans prouver une causalité.}
 \end{frame}
-\begin{frame}{7 · Interpréter avec prudence}
+\begin{frame}{7 : Interpréter avec prudence}
   \keyidea{Une visualisation rend visibles des motifs; elle ne remplace ni le contexte, ni l'incertitude, ni la validation.}
   \begin{itemize}
     \item Contrôler échelles, catégories et observations manquantes.
@@ -215,8 +215,8 @@ et l'apprentissage automatique}
   \question{Quel autre graphique pourrait contredire votre première interprétation?}
 \end{frame}
 
-\section{Séance 8 · Pandas et exploration}
-\begin{frame}{8 · Tables et qualité des données}
+\section{Séance 8 : Pandas et exploration}
+\begin{frame}{8 : Tables et qualité des données}
   \begin{itemize}
     \item Un DataFrame associe des colonnes nommées à des observations indexées.
     \item Examiner dimensions, types, doublons, valeurs manquantes et distributions avant de modéliser.
@@ -224,7 +224,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Comparer le nombre de valeurs manquantes par colonne avant de choisir suppression, imputation ou collecte complémentaire.}
 \end{frame}
-\begin{frame}{8 · Analyse exploratoire}
+\begin{frame}{8 : Analyse exploratoire}
   \keyidea{L'EDA sert à formuler et éprouver des hypothèses descriptives, pas à sélectionner silencieusement les résultats souhaités.}
   \begin{itemize}
     \item Décrire forme, types, distributions et relations.
@@ -234,8 +234,8 @@ et l'apprentissage automatique}
   \question{Quelles observations seraient supprimées par votre règle, et pourquoi?}
 \end{frame}
 
-\section{Séance 9 · Temps et distributions}
-\begin{frame}{9 · Séries temporelles}
+\section{Séance 9 : Temps et distributions}
+\begin{frame}{9 : Séries temporelles}
   \begin{itemize}
     \item Un index temporel permet d'aligner, filtrer et rééchantillonner des observations.
     \item Agrégation et fenêtre glissante répondent à des questions de granularités différentes.
@@ -243,7 +243,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Pour prévoir une période future, entraîner sur le passé et évaluer sur une fenêtre chronologiquement ultérieure.}
 \end{frame}
-\begin{frame}{9 · Comparer des distributions}
+\begin{frame}{9 : Comparer des distributions}
   \keyidea{Les résumés et graphiques doivent respecter l'échelle temporelle, les unités et les effectifs observés.}
   \begin{itemize}
     \item Vérifier fréquence, fuseau horaire et périodes absentes.
@@ -253,8 +253,8 @@ et l'apprentissage automatique}
   \question{Une moyenne glissante masque-t-elle un changement rapide?}
 \end{frame}
 
-\section{Séance 10 · Apprentissage supervisé}
-\begin{frame}{10 · De la question au modèle}
+\section{Séance 10 : Apprentissage supervisé}
+\begin{frame}{10 : De la question au modèle}
   \begin{itemize}
     \item Un problème supervisé associe variables descriptives $X$ à une cible $y$ connue.
     \item Régression : cible numérique; classification : cible catégorielle.
@@ -262,7 +262,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{La prédiction d'une survie nécessite de distinguer variables disponibles, cible, population et moment de décision.}
 \end{frame}
-\begin{frame}{10 · Choisir une mesure adaptée}
+\begin{frame}{10 : Choisir une mesure adaptée}
   \keyidea{Une métrique encode une priorité; l'exactitude seule peut masquer les erreurs sur une classe rare.}
   \begin{itemize}
     \item Séparer les données d'entraînement et d'évaluation.
@@ -272,8 +272,8 @@ et l'apprentissage automatique}
   \question{Quel coût relatif associez-vous aux faux positifs et aux faux négatifs?}
 \end{frame}
 
-\section{Séance 11 · Évaluation et prétraitement}
-\begin{frame}{11 · Validation et fuite de données}
+\section{Séance 11 : Évaluation et prétraitement}
+\begin{frame}{11 : Validation et fuite de données}
   \begin{itemize}
     \item L'évaluation estime la généralisation sur des données non utilisées pour ajuster le modèle.
     \item La validation croisée répète l'ajustement et l'évaluation sur des partitions.
@@ -281,7 +281,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Une pipeline ajuste imputation, encodage et modèle uniquement sur les plis d'entraînement.}
 \end{frame}
-\begin{frame}{11 · Sélectionner des caractéristiques}
+\begin{frame}{11 : Sélectionner des caractéristiques}
   \keyidea{Les caractéristiques sont sélectionnées dans la boucle d'évaluation; toute sélection globale peut biaiser le score.}
   \begin{itemize}
     \item Adapter encodage et mise à l'échelle au type de variable.
@@ -291,8 +291,8 @@ et l'apprentissage automatique}
   \question{Quelle étape de votre pipeline a appris une statistique depuis les données?}
 \end{frame}
 
-\section{Séance 12 · Non supervisé et synthèse}
-\begin{frame}{12 · Clustering et ensembles}
+\section{Séance 12 : Non supervisé et synthèse}
+\begin{frame}{12 : Clustering et ensembles}
   \begin{itemize}
     \item Le clustering cherche une structure sans cible fournie; le résultat dépend de la représentation et de la distance.
     \item PCA projette les données dans des axes de variance; elle ne conserve pas nécessairement le sens métier.
@@ -300,7 +300,7 @@ et l'apprentissage automatique}
   \end{itemize}
   \workedexample{Comparer deux segmentations en examinant stabilité, échelles et interprétabilité, pas uniquement un score interne.}
 \end{frame}
-\begin{frame}{12 · Communiquer une analyse reproductible}
+\begin{frame}{12 : Communiquer une analyse reproductible}
   \keyidea{Présenter question, données, préparation, protocole, résultats, limites et conditions de reproduction.}
   \begin{itemize}
     \item Séparer observations et recommandations.
