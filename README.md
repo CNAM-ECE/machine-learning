@@ -3,7 +3,6 @@
 ## Structure du dépôt
 
 ```text
-.
 ├── Dataset/                         # Données et ressources utilisées par les notebooks
 ├── lecture/
 │   ├── COURSE-PLAN.md               # Fiche pédagogique et progression
