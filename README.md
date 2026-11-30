@@ -1,13 +1,5 @@
 # Python et apprentissage automatique
 
-**Support de cours universitaire (cours magistral et travaux dirigés)**
-
-Ce dépôt rassemble un parcours progressif de Python pour l'analyse de données et
-l'apprentissage automatique. Les notebooks existants suivent la série
-[Python spécial Machine Learning de MachineLearnia](https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq).
-Ils servent de base aux TD; les séances les regroupent en objectifs et activités
-de niveau universitaire.
-
 ## Structure du dépôt
 
 ```text
@@ -40,20 +32,20 @@ ainsi que les notebooks sources associés à cette séance.
 
 ## Parcours étudiant
 
-| Séance | Cours magistral (CM) | Activité de TD | Présentation du TD | Code du TD (notebook) |
+| Séance | Cours magistral (CM) | Activité de TD | Présentation PowerPoint | Code du TD |
 |---|---|---|---|---|
-| 1 | Environnement Python, variables, types et fonctions | Tracer un programme et tester des fonctions | [Diapositives TD01](td/td01-variables-fonctions/TD01-slides.pptx) | [Notebook TD01](td/td01-variables-fonctions/TD01-code.ipynb) |
-| 2 | Conditions, boucles et fonctions natives | Écrire et vérifier un algorithme | [Diapositives TD02](td/td02-conditions-boucles/TD02-slides.pptx) | [Notebook TD02](td/td02-conditions-boucles/TD02-code.ipynb) |
-| 3 | Séquences, dictionnaires et compréhensions | Transformer une collection de données | [Diapositives TD03](td/td03-collections/TD03-slides.pptx) | [Notebook TD03](td/td03-collections/TD03-code.ipynb) |
-| 4 | Modules, programmation orientée objet et réutilisation | Modéliser un objet et structurer un programme | [Diapositives TD04](td/td04-modules-objets/TD04-slides.pptx) | [Notebook TD04](td/td04-modules-objets/TD04-code.ipynb) |
-| 5 | Tableaux NumPy, indexation et masques | Explorer et filtrer un tableau | [Diapositives TD05](td/td05-numpy-indexation/TD05-slides.pptx) | [Notebook TD05](td/td05-numpy-indexation/TD05-code.ipynb) |
-| 6 | Statistiques, algèbre linéaire et broadcasting | Calculer et interpréter des résumés numériques | [Diapositives TD06](td/td06-calcul-statistiques/TD06-slides.pptx) | [Notebook TD06](td/td06-calcul-statistiques/TD06-code.ipynb) |
-| 7 | Visualisation avec Matplotlib | Construire, annoter et critiquer un graphique | [Diapositives TD07](td/td07-visualisation/TD07-slides.pptx) | [Notebook TD07](td/td07-visualisation/TD07-code.ipynb) |
-| 8 | DataFrames, nettoyage et analyse exploratoire | Diagnostiquer les valeurs manquantes et les distributions | [Diapositives TD08](td/td08-pandas-exploration/TD08-slides.pptx) | [Notebook TD08](td/td08-pandas-exploration/TD08-code.ipynb) |
-| 9 | Séries temporelles et visualisation statistique | Comparer des tendances et distributions | [Diapositives TD09](td/td09-series-temporelles/TD09-slides.pptx) | [Notebook TD09](td/td09-series-temporelles/TD09-code.ipynb) |
-| 10 | Apprentissage supervisé : régression et classification | Établir une référence et entraîner un premier modèle | [Diapositives TD10](td/td10-apprentissage-supervise/TD10-slides.pptx) | [Notebook TD10](td/td10-apprentissage-supervise/TD10-code.ipynb) |
-| 11 | Prétraitement, validation et sélection de variables | Construire une évaluation sans fuite de données | [Diapositives TD11](td/td11-validation-pretraitement/TD11-slides.pptx) | [Notebook TD11](td/td11-validation-pretraitement/TD11-code.ipynb) |
-| 12 | Apprentissage non supervisé, ensembles et synthèse | Comparer des approches et présenter une analyse reproductible | [Diapositives TD12](td/td12-apprentissage-non-supervise/TD12-slides.pptx) | [Notebook TD12](td/td12-apprentissage-non-supervise/TD12-code.ipynb) |
+| 1 | Environnement Python, variables, types et fonctions | Tracer un programme et tester des fonctions | [TD01](td/td01-variables-fonctions/TD01-slides.pptx) | [TD01](td/td01-variables-fonctions/TD01-code.ipynb) |
+| 2 | Conditions, boucles et fonctions natives | Écrire et vérifier un algorithme | [TD02](td/td02-conditions-boucles/TD02-slides.pptx) | [TD02](td/td02-conditions-boucles/TD02-code.ipynb) |
+| 3 | Séquences, dictionnaires et compréhensions | Transformer une collection de données | [TD03](td/td03-collections/TD03-slides.pptx) | [TD03](td/td03-collections/TD03-code.ipynb) |
+| 4 | Modules, programmation orientée objet et réutilisation | Modéliser un objet et structurer un programme | [TD04](td/td04-modules-objets/TD04-slides.pptx) | [TD04](td/td04-modules-objets/TD04-code.ipynb) |
+| 5 | Tableaux NumPy, indexation et masques | Explorer et filtrer un tableau | [TD05](td/td05-numpy-indexation/TD05-slides.pptx) | [TD05](td/td05-numpy-indexation/TD05-code.ipynb) |
+| 6 | Statistiques, algèbre linéaire et broadcasting | Calculer et interpréter des résumés numériques | [TD06](td/td06-calcul-statistiques/TD06-slides.pptx) | [TD06](td/td06-calcul-statistiques/TD06-code.ipynb) |
+| 7 | Visualisation avec Matplotlib | Construire, annoter et critiquer un graphique | [TD07](td/td07-visualisation/TD07-slides.pptx) | [TD07](td/td07-visualisation/TD07-code.ipynb) |
+| 8 | DataFrames, nettoyage et analyse exploratoire | Diagnostiquer les valeurs manquantes et les distributions | [TD08](td/td08-pandas-exploration/TD08-slides.pptx) | [TD08](td/td08-pandas-exploration/TD08-code.ipynb) |
+| 9 | Séries temporelles et visualisation statistique | Comparer des tendances et distributions | [TD09](td/td09-series-temporelles/TD09-slides.pptx) | [TD09](td/td09-series-temporelles/TD09-code.ipynb) |
+| 10 | Apprentissage supervisé : régression et classification | Établir une référence et entraîner un premier modèle | [TD10](td/td10-apprentissage-supervise/TD10-slides.pptx) | [TD10](td/td10-apprentissage-supervise/TD10-code.ipynb) |
+| 11 | Prétraitement, validation et sélection de variables | Construire une évaluation sans fuite de données | [TD11](td/td11-validation-pretraitement/TD11-slides.pptx) | [TD11](td/td11-validation-pretraitement/TD11-code.ipynb) |
+| 12 | Apprentissage non supervisé, ensembles et synthèse | Comparer des approches et présenter une analyse reproductible | [TD12](td/td12-apprentissage-non-supervise/TD12-slides.pptx) | [TD12](td/td12-apprentissage-non-supervise/TD12-code.ipynb) |
 
 Les notebooks de préparation corrigée et les extensions sont disponibles ici :
 [prétraitement corrigé](td/td11-validation-pretraitement/28%20-%20Pr%C3%A9traitement%20de%20donn%C3%A9es%20%28Corrig%C3%A9%29.ipynb),
@@ -81,3 +73,11 @@ notes. Les diagrammes sont fournis en source draw.io pour pouvoir être modifié
 Les champs institutionnels (diplôme, semestre, ECTS, enseignant et modalités de
 notation) doivent être renseignés et validés par l'équipe pédagogique avant
 diffusion officielle.
+
+## References
+
+[1] Support de cours universitaire (cours magistral et travaux dirigés). Ce
+dépôt rassemble un parcours progressif de Python pour l'analyse de données et
+l'apprentissage automatique. Les notebooks existants suivent la série Python
+spécial Machine Learning de MachineLearnia.
+https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq
