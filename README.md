@@ -8,6 +8,36 @@ l'apprentissage automatique. Les notebooks existants suivent la série
 Ils servent de base aux TD; les séances les regroupent en objectifs et activités
 de niveau universitaire.
 
+## Structure du dépôt
+
+```text
+.
+├── Dataset/                         # Données et ressources utilisées par les notebooks
+├── lecture/
+│   ├── COURSE-PLAN.md               # Fiche pédagogique et progression
+│   ├── diagrams/                    # Sources des diagrammes du CM
+│   └── slides/                      # Sources LaTeX des cours magistraux
+└── td/
+    ├── HOW-TO.md                    # Guide d'utilisation et de compilation
+    ├── README.md                    # Index des séances
+    ├── slides/                      # Présentation complète et générateur
+    ├── td01-variables-fonctions/
+    ├── td02-conditions-boucles/
+    ├── td03-collections/
+    ├── td04-modules-objets/
+    ├── td05-numpy-indexation/
+    ├── td06-calcul-statistiques/
+    ├── td07-visualisation/
+    ├── td08-pandas-exploration/
+    ├── td09-series-temporelles/
+    ├── td10-apprentissage-supervise/
+    ├── td11-validation-pretraitement/
+    └── td12-apprentissage-non-supervise/
+```
+
+Chaque dossier de séance contient le notebook de code et les diapositives du TD,
+ainsi que les notebooks sources associés à cette séance.
+
 ## Parcours étudiant
 
 | Séance | Cours magistral (CM) | Activité de TD | Présentation du TD | Code du TD (notebook) |
@@ -26,9 +56,9 @@ de niveau universitaire.
 | 12 | Apprentissage non supervisé, ensembles et synthèse | Comparer des approches et présenter une analyse reproductible | [Diapositives TD12](td/td12-apprentissage-non-supervise/TD12-slides.pptx) | [Notebook TD12](td/td12-apprentissage-non-supervise/TD12-code.ipynb) |
 
 Les notebooks de préparation corrigée et les extensions sont disponibles ici :
-[prétraitement corrigé](28%20-%20Prétraitement%20de%20données%20(Corrigé).ipynb),
-[pipelines composites](Bonus%20%3A%20Pipelines%20Composites.ipynb) et
-[imputation scikit-learn](Bonus%20%3A%20Sklearn%20Imputers.ipynb).
+[prétraitement corrigé](td/td11-validation-pretraitement/28%20-%20Pr%C3%A9traitement%20de%20donn%C3%A9es%20%28Corrig%C3%A9%29.ipynb),
+[pipelines composites](td/td12-apprentissage-non-supervise/Bonus%20%3A%20Pipelines%20Composites.ipynb) et
+[imputation scikit-learn](td/td12-apprentissage-non-supervise/Bonus%20%3A%20Sklearn%20Imputers.ipynb).
 
 ## Organisation d'une séance
 
@@ -40,13 +70,13 @@ notes. Les diagrammes sont fournis en source draw.io pour pouvoir être modifié
 
 | Ressource | Contenu |
 |---|---|
-| [Plan de cours](COURSE-PLAN.md) | Objectifs, acquis d'apprentissage, prérequis, progression et évaluation à valider |
+| [Plan de cours](lecture/COURSE-PLAN.md) | Objectifs, acquis d'apprentissage, prérequis, progression et évaluation à valider |
 | [Cours magistral LaTeX](lecture/slides/course-lectures.tex) | Diapositives Beamer des 12 séances |
 | [Diagramme draw.io](lecture/diagrams/python-data-workflow.drawio) | Chaîne de traitement des données, source modifiable |
 | [Index des TD](td/README.md) | Pour chaque séance : présentation PowerPoint et notebook de code |
 | [Présentation PowerPoint complète](td/slides/TD-Python-Machine-Learning.pptx) | Vue d'ensemble des 12 TD, notes du présentateur et transitions |
 | [Générateur des supports TD](td/slides/build_td_deck.py) | Reconstruit les présentations et notebooks individuels |
-| [Guide de démarrage](HOW-TO.md) | Colab, présentation, compilation LaTeX et attribution des icônes |
+| [Guide de démarrage](td/HOW-TO.md) | Colab, présentation, compilation LaTeX et attribution des icônes |
 
 Les champs institutionnels (diplôme, semestre, ECTS, enseignant et modalités de
 notation) doivent être renseignés et validés par l'équipe pédagogique avant

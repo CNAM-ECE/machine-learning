@@ -444,13 +444,13 @@ def build_td_notebook(index, session, folder):
             "MachineLearnia. Exécuter les cellules dans l'ordre et compléter "
             "les exercices avant de consulter les cellules de solution.\n\n"
             "Les fichiers nécessaires sont dans `Dataset/`. Pour Google Colab, "
-            "suivre les instructions de `HOW-TO.md`.",
+            "suivre les instructions de `td/HOW-TO.md`.",
             f"td{index:02d}-intro",
         )
     ]
 
     for source_name in session["notebooks"]:
-        source_path = ROOT / source_name
+        source_path = folder / source_name
         if not source_path.is_file():
             raise FileNotFoundError(f"TD source notebook not found: {source_path}")
         source_notebook = json.loads(source_path.read_text(encoding="utf-8"))

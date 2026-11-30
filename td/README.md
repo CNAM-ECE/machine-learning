@@ -1,8 +1,8 @@
 # Travaux dirigés
 
-Chaque TD se trouve dans son propre dossier. Il contient deux supports liés :
-une présentation PowerPoint et un notebook Jupyter de code, assemblé à partir
-des notebooks de la série vidéo associée.
+Chaque TD se trouve dans son propre dossier. Il contient les notebooks sources
+de la séance, un notebook Jupyter de code assemblé à partir de ces sources et
+une présentation PowerPoint.
 
 | Séance | Présentation | Code (notebook Jupyter) |
 |---|---|---|
@@ -27,4 +27,4 @@ vidéo correspondants; les sorties enregistrées ont été retirées afin que le
 Pour ouvrir un notebook dans Google Colab, le sélectionner depuis le tableau
 ci-dessus, puis choisir **Open in Colab** ou le téléverser depuis Google Drive.
 Les fichiers de données et la reconstruction des supports sont expliqués dans
-le [guide de démarrage](../HOW-TO.md).
+le [guide de démarrage](HOW-TO.md).

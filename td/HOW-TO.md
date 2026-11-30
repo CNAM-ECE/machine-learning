@@ -1,6 +1,6 @@
 # Guide d'utilisation
 
-[← Retour au plan du cours](README.md)
+[← Retour au plan du cours](../README.md)
 
 ## 1. Ouvrir un notebook de TD dans Google Colab
 
@@ -19,9 +19,10 @@ peuvent changer ou devenir momentanément indisponibles.
 ### Notebooks qui utilisent les fichiers du dépôt
 
 Les notebooks Scipy (16), Pandas (17) et séries temporelles (18) lisent des
-fichiers du dossier `Dataset/`. Depuis un clone du dépôt, exécuter les notebooks
-depuis la racine du dépôt. Dans Colab, téléverser les fichiers nécessaires dans
-un dossier nommé `Dataset` dans le panneau **Fichiers** :
+fichiers du dossier `Dataset/` à la racine du dépôt. Depuis un clone, lancer
+Jupyter depuis cette racine pour que les chemins de données fonctionnent. Dans
+Colab, téléverser les fichiers nécessaires dans un dossier nommé `Dataset` dans
+le panneau **Fichiers** :
 
 - Scipy : `bacteria.png`
 - Pandas : `titanic3 (3).xls`
@@ -33,9 +34,10 @@ lecture.
 
 ## 2. Présentation des TD
 
-Chaque dossier `td/tdNN-*` contient la présentation PowerPoint et le notebook
-de code de la même séance. Pour utiliser une présentation dans Google Slides,
-importer son fichier `.pptx` depuis **Fichier → Importer des diapositives** ou
+Chaque dossier `tdNN-*` contient les notebooks sources, la présentation
+PowerPoint et le notebook de code assemblé de la même séance. Pour utiliser
+une présentation dans Google Slides, importer son fichier `.pptx` depuis
+**Fichier → Importer des diapositives** ou
 le téléverser sur Google Drive puis choisir **Ouvrir avec Google Slides**.
 Vérifier les polices et transitions après l'importation, car leur rendu peut
 varier selon le logiciel.
@@ -85,7 +87,7 @@ Le diagramme draw.io fourni est autonome et n'intègre pas d'image externe.
 
 ## 5. Adaptation institutionnelle
 
-Avant la diffusion, compléter dans `COURSE-PLAN.md` le diplôme, le semestre,
-l'année, le responsable, les ECTS et les règles d'évaluation. Les durées et
-acquis proposés sont un cadre pédagogique à faire valider par l'équipe
+Avant la diffusion, compléter dans `lecture/COURSE-PLAN.md` le diplôme, le
+semestre, l'année, le responsable, les ECTS et les règles d'évaluation. Les
+durées et acquis proposés sont un cadre pédagogique à faire valider par l'équipe
 responsable de la formation.
