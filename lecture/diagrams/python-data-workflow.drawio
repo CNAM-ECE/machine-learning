@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T00:00:00.000Z" agent="course-materials" version="24.7.17" type="device">
+  <diagram id="python-data-workflow" name="Du problème aux résultats">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Démarche d'analyse et de modélisation" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#123B5D;" vertex="1" parent="1">
+          <mxGeometry x="70" y="38" width="900" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="question" value="Question&lt;br&gt;et données" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FA;strokeColor=#1876B8;strokeWidth=2;fontColor=#123B5D;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="230" width="185" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="inspect" value="Inspecter&lt;br&gt;et nettoyer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5D9;strokeColor=#D79B17;strokeWidth=2;fontColor=#62470A;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="230" width="185" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="represent" value="Représenter&lt;br&gt;et explorer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF5E8;strokeColor=#5C9B62;strokeWidth=2;fontColor=#274F2C;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="590" y="230" width="185" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="Modéliser&lt;br&gt;et valider" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0EBF8;strokeColor=#8063A6;strokeWidth=2;fontColor=#44345D;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="850" y="230" width="185" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="interpret" value="Interpréter&lt;br&gt;et communiquer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCEDE7;strokeColor=#D8754E;strokeWidth=2;fontColor=#743C2B;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="230" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38566D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="question" target="inspect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38566D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="inspect" target="represent">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38566D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="represent" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#38566D;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="model" target="interpret">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="feedback" value="Réviser les choix à partir des résultats, des hypothèses et des limites observées" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#738899;strokeWidth=1.5;dashed=1;fontColor=#354B5E;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="245" y="440" width="780" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="loop1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#738899;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="feedback" target="inspect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="loop2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#738899;strokeWidth=1.5;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="feedback" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="caption" value="Chaque étape laisse une trace vérifiable : code, choix méthodologiques, figures et interprétation." style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontColor=#4A5E6C;" vertex="1" parent="1">
+          <mxGeometry x="70" y="590" width="1100" height="42" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

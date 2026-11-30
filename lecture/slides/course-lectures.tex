@@ -1,0 +1,325 @@
+% Cours magistral : Python pour l'analyse de donnees et le machine learning
+% Source Beamer autonome; compilation conseillee avec latexmk -pdf.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{courseblue}{RGB}{18,75,119}
+\definecolor{coursecyan}{RGB}{33,133,190}
+\definecolor{coursegold}{RGB}{225,166,35}
+\definecolor{coursegreen}{RGB}{101,153,95}
+\setbeamercolor{structure}{fg=courseblue}
+\setbeamercolor{frametitle}{fg=courseblue,bg=white}
+\setbeamercolor{title}{fg=courseblue}
+\setbeamercolor{block title}{fg=white,bg=courseblue}
+\setbeamercolor{block body}{fg=black,bg=blue!4}
+\setbeamercolor{block title example}{fg=white,bg=coursegreen}
+\setbeamercolor{block body example}{fg=black,bg=green!5}
+\setbeamercolor{alertblock title}{fg=white,bg=coursegold!85!black}
+\setbeamercolor{alertblock body}{fg=black,bg=yellow!8}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}{\color{coursecyan}$\blacktriangleright$}
+
+\newcommand{\keyidea}[1]{%
+  \begin{block}{Idée à retenir}#1\end{block}}
+\newcommand{\workedexample}[1]{%
+  \begin{exampleblock}{Exemple raisonné}#1\end{exampleblock}}
+\newcommand{\question}[1]{%
+  \begin{alertblock}{Question de vérification}#1\end{alertblock}}
+
+\title[Python et apprentissage automatique]{Python pour l'analyse de données\\
+et l'apprentissage automatique}
+\subtitle{Cours magistral · 12 séances}
+\author{Support pédagogique à adapter par l'équipe enseignante}
+\institute{CNAM-ECE}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.5cm}
+  \begin{center}
+    \small Du code aux données, puis des données aux décisions évaluées.
+  \end{center}
+\end{frame}
+
+\begin{frame}{Acquis d'apprentissage visés}
+  À l'issue du cours, l'étudiant saura :
+  \begin{enumerate}
+    \item écrire des fonctions et structurer un programme Python;
+    \item inspecter, transformer et visualiser des données tabulaires;
+    \item entraîner des modèles supervisés et non supervisés;
+    \item évaluer une démarche, éviter les fuites de données et expliquer ses limites.
+  \end{enumerate}
+  \vspace{0.25cm}
+  \keyidea{Chaque résultat doit être relié à une question, à des données et à une méthode vérifiable.}
+\end{frame}
+
+\begin{frame}{Une séance de 3 heures}
+  \begin{center}
+  \begin{tikzpicture}[seg/.style={draw,rounded corners,minimum height=1.15cm,
+    align=center,font=\small}, node distance=0.08cm]
+    \node[seg,fill=blue!8,minimum width=5.8cm] (cm) {\textbf{Cours magistral}\\Concepts, hypothèses, exemples · 1 h 30};
+    \node[seg,fill=gray!12,minimum width=1.35cm,right=of cm] (pause) {Pause\\15 min};
+    \node[seg,fill=green!9,minimum width=5.1cm,right=of pause] (td) {\textbf{Travaux dirigés}\\Notebook, analyse, discussion · 1 h 15};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Les TD s'appuient sur les notebooks de la série vidéo Python spécial Machine Learning.
+    \item Les réponses numériques ne suffisent pas : justifier les choix et interpréter les résultats.
+  \end{itemize}
+\end{frame}
+
+\section{Séance 1 · Python : valeurs et fonctions}
+\begin{frame}{1 · Variables, expressions et types}
+  \begin{itemize}
+    \item Une variable associe un nom à une valeur; le type détermine les opérations définies.
+    \item Distinguer égalité numérique et représentation : \texttt{3}, \texttt{3.0} et \texttt{"3"}.
+    \item Une fonction transforme des arguments selon un contrat explicite.
+  \end{itemize}
+  \workedexample{\texttt{prix\_total(prix, quantite)} retourne un montant numérique; les entrées et le type de sortie sont à préciser.}
+\end{frame}
+\begin{frame}{1 · Tester plutôt que deviner}
+  \keyidea{Pour une fonction, identifier les paramètres, la valeur retournée, les effets de bord et les cas limites.}
+  \begin{enumerate}
+    \item Tester un cas ordinaire et un cas limite.
+    \item Comparer résultat attendu et résultat observé.
+    \item Écrire une docstring qui décrit le contrat.
+  \end{enumerate}
+  \question{Que doit retourner une fonction si la quantité vaut zéro? La règle appartient au problème, pas à Python.}
+\end{frame}
+
+\section{Séance 2 · Contrôle et algorithmes}
+\begin{frame}{2 · Conditions et boucles}
+  \begin{itemize}
+    \item \texttt{if/elif/else} sélectionne une branche selon une condition booléenne.
+    \item Une boucle \texttt{for} parcourt une séquence; \texttt{while} répète tant qu'une condition reste vraie.
+    \item Une boucle correcte possède une progression et une condition d'arrêt.
+  \end{itemize}
+  \workedexample{Compter les valeurs positives d'une liste : préciser la condition, l'accumulateur et son invariant.}
+\end{frame}
+\begin{frame}{2 · Vérifier un algorithme}
+  \keyidea{Raisonner sur les entrées, la terminaison, le résultat et les cas limites avant d'optimiser.}
+  \begin{itemize}
+    \item Tracer l'état des variables après chaque itération.
+    \item Tester liste vide, valeur nulle et entrée inattendue.
+    \item Comparer une implémentation explicite à une fonction native.
+  \end{itemize}
+  \question{Quelle condition garantit que la boucle termine?}
+\end{frame}
+
+\section{Séance 3 · Collections et transformations}
+\begin{frame}{3 · Séquences et dictionnaires}
+  \begin{itemize}
+    \item Les listes sont ordonnées et modifiables; les tuples sont ordonnés et immuables.
+    \item Un dictionnaire associe des clés uniques à des valeurs.
+    \item Indexation et slicing sélectionnent des positions; un masque sélectionne des éléments par condition.
+  \end{itemize}
+  \workedexample{Pour compter des catégories, une clé représente une catégorie et sa valeur le compte courant.}
+\end{frame}
+\begin{frame}{3 · Comprendre une transformation}
+  \keyidea{Une compréhension exprime une transformation compacte; elle doit rester lisible et testable.}
+  \begin{itemize}
+    \item Séparer filtrage, transformation et agrégation.
+    \item Vérifier l'ordre, les doublons et les valeurs manquantes.
+    \item Comparer le résultat à une version construite étape par étape.
+  \end{itemize}
+  \question{Quelle structure de données rend la recherche d'une valeur plus explicite?}
+\end{frame}
+
+\section{Séance 4 · Modules et objets}
+\begin{frame}{4 · Réutiliser et structurer le code}
+  \begin{itemize}
+    \item Un module regroupe du code réutilisable; l'import rend ses fonctions disponibles.
+    \item Une classe décrit un type d'objet; une instance contient un état.
+    \item Les attributs portent l'état; les méthodes définissent des opérations sur cet état.
+  \end{itemize}
+  \workedexample{Un objet \texttt{Stylo} peut décrire marque et couleur comme attributs, écrire et effacer comme méthodes.}
+\end{frame}
+\begin{frame}{4 · Choisir la bonne abstraction}
+  \keyidea{Introduire une classe lorsque données et comportements forment une unité cohérente, pas pour chaque valeur.}
+  \begin{itemize}
+    \item Définir les invariants d'une instance.
+    \item Distinguer méthodes d'instance et fonctions indépendantes.
+    \item Garder une responsabilité claire par module ou classe.
+  \end{itemize}
+  \question{Quels changements d'état une méthode est-elle autorisée à effectuer?}
+\end{frame}
+
+\section{Séance 5 · NumPy : tableaux et sélection}
+\begin{frame}{5 · Représenter les données avec NumPy}
+  \begin{itemize}
+    \item Un \texttt{ndarray} est un tableau homogène caractérisé par sa forme et son type.
+    \item Les axes donnent un sens aux dimensions; la forme est un invariant utile.
+    \item Les opérations vectorisées appliquent une opération à un tableau sans boucle Python explicite.
+  \end{itemize}
+  \workedexample{Une matrice de forme $(n,p)$ représente $n$ observations et $p$ variables si cette convention est documentée.}
+\end{frame}
+\begin{frame}{5 · Indexer sans perdre le sens}
+  \keyidea{Après chaque sélection, contrôler la forme obtenue et vérifier qu'elle correspond aux observations visées.}
+  \begin{itemize}
+    \item Distinguer indice, tranche, sélection booléenne et copie éventuelle.
+    \item Construire un masque depuis une propriété métier.
+    \item Examiner la sélection sur un petit tableau construit à la main.
+  \end{itemize}
+  \question{La sélection conserve-t-elle la dimension des observations?}
+\end{frame}
+
+\section{Séance 6 · Calcul numérique}
+\begin{frame}{6 · Statistiques et broadcasting}
+  \begin{itemize}
+    \item Les statistiques résument une distribution; moyenne et médiane ne répondent pas aux mêmes sensibilités.
+    \item Le broadcasting aligne des dimensions compatibles pour appliquer une opération élément par élément.
+    \item Les outils SciPy ajoutent des méthodes d'optimisation, d'interpolation et de traitement du signal.
+  \end{itemize}
+  \workedexample{Centrer chaque variable : soustraire la moyenne calculée sur l'axe des observations, en documentant l'axe.}
+\end{frame}
+\begin{frame}{6 · Contrôler le calcul}
+  \keyidea{Vérifier unités, axes, dimensions et hypothèses; un calcul valide syntaxiquement peut être scientifiquement incohérent.}
+  \begin{itemize}
+    \item Contrôler les formes avant et après le broadcasting.
+    \item Comparer une statistique à un calcul manuel sur quelques valeurs.
+    \item Examiner la sensibilité aux valeurs extrêmes.
+  \end{itemize}
+  \question{Sur quel axe la moyenne est-elle calculée, et que signifie cet axe?}
+\end{frame}
+
+\section{Séance 7 · Visualisation}
+\begin{frame}{7 · Construire une figure lisible}
+  \begin{itemize}
+    \item Une figure associe des données à des encodages visuels : position, longueur, couleur et forme.
+    \item Choisir le graphique selon la question : distribution, comparaison, évolution ou relation.
+    \item Donner titre informatif, libellés, unités, légende et source.
+  \end{itemize}
+  \workedexample{Un nuage de points aide à examiner une relation entre deux variables quantitatives, sans prouver une causalité.}
+\end{frame}
+\begin{frame}{7 · Interpréter avec prudence}
+  \keyidea{Une visualisation rend visibles des motifs; elle ne remplace ni le contexte, ni l'incertitude, ni la validation.}
+  \begin{itemize}
+    \item Contrôler échelles, catégories et observations manquantes.
+    \item Repérer les choix graphiques qui amplifient ou masquent un écart.
+    \item Séparer description, hypothèse et conclusion.
+  \end{itemize}
+  \question{Quel autre graphique pourrait contredire votre première interprétation?}
+\end{frame}
+
+\section{Séance 8 · Pandas et exploration}
+\begin{frame}{8 · Tables et qualité des données}
+  \begin{itemize}
+    \item Un DataFrame associe des colonnes nommées à des observations indexées.
+    \item Examiner dimensions, types, doublons, valeurs manquantes et distributions avant de modéliser.
+    \item Le nettoyage doit suivre une règle explicite et conserver la traçabilité.
+  \end{itemize}
+  \workedexample{Comparer le nombre de valeurs manquantes par colonne avant de choisir suppression, imputation ou collecte complémentaire.}
+\end{frame}
+\begin{frame}{8 · Analyse exploratoire}
+  \keyidea{L'EDA sert à formuler et éprouver des hypothèses descriptives, pas à sélectionner silencieusement les résultats souhaités.}
+  \begin{itemize}
+    \item Décrire forme, types, distributions et relations.
+    \item Comparer sous-groupes en indiquant leurs effectifs.
+    \item Noter les décisions de nettoyage et leur effet.
+  \end{itemize}
+  \question{Quelles observations seraient supprimées par votre règle, et pourquoi?}
+\end{frame}
+
+\section{Séance 9 · Temps et distributions}
+\begin{frame}{9 · Séries temporelles}
+  \begin{itemize}
+    \item Un index temporel permet d'aligner, filtrer et rééchantillonner des observations.
+    \item Agrégation et fenêtre glissante répondent à des questions de granularités différentes.
+    \item L'ordre temporel impose une séparation d'évaluation respectant le futur et le passé.
+  \end{itemize}
+  \workedexample{Pour prévoir une période future, entraîner sur le passé et évaluer sur une fenêtre chronologiquement ultérieure.}
+\end{frame}
+\begin{frame}{9 · Comparer des distributions}
+  \keyidea{Les résumés et graphiques doivent respecter l'échelle temporelle, les unités et les effectifs observés.}
+  \begin{itemize}
+    \item Vérifier fréquence, fuseau horaire et périodes absentes.
+    \item Comparer médiane, dispersion et forme de distribution.
+    \item Documenter l'effet du rééchantillonnage.
+  \end{itemize}
+  \question{Une moyenne glissante masque-t-elle un changement rapide?}
+\end{frame}
+
+\section{Séance 10 · Apprentissage supervisé}
+\begin{frame}{10 · De la question au modèle}
+  \begin{itemize}
+    \item Un problème supervisé associe variables descriptives $X$ à une cible $y$ connue.
+    \item Régression : cible numérique; classification : cible catégorielle.
+    \item Établir une référence simple avant d'interpréter un modèle plus complexe.
+  \end{itemize}
+  \workedexample{La prédiction d'une survie nécessite de distinguer variables disponibles, cible, population et moment de décision.}
+\end{frame}
+\begin{frame}{10 · Choisir une mesure adaptée}
+  \keyidea{Une métrique encode une priorité; l'exactitude seule peut masquer les erreurs sur une classe rare.}
+  \begin{itemize}
+    \item Séparer les données d'entraînement et d'évaluation.
+    \item Comparer au modèle de référence.
+    \item Examiner les erreurs à partir du contexte d'usage.
+  \end{itemize}
+  \question{Quel coût relatif associez-vous aux faux positifs et aux faux négatifs?}
+\end{frame}
+
+\section{Séance 11 · Évaluation et prétraitement}
+\begin{frame}{11 · Validation et fuite de données}
+  \begin{itemize}
+    \item L'évaluation estime la généralisation sur des données non utilisées pour ajuster le modèle.
+    \item La validation croisée répète l'ajustement et l'évaluation sur des partitions.
+    \item Ajuster un prétraitement avant la séparation peut transmettre de l'information du test.
+  \end{itemize}
+  \workedexample{Une pipeline ajuste imputation, encodage et modèle uniquement sur les plis d'entraînement.}
+\end{frame}
+\begin{frame}{11 · Sélectionner des caractéristiques}
+  \keyidea{Les caractéristiques sont sélectionnées dans la boucle d'évaluation; toute sélection globale peut biaiser le score.}
+  \begin{itemize}
+    \item Adapter encodage et mise à l'échelle au type de variable.
+    \item Comparer validation de base et modèle réglé.
+    \item Rapporter protocole, métrique et variabilité.
+  \end{itemize}
+  \question{Quelle étape de votre pipeline a appris une statistique depuis les données?}
+\end{frame}
+
+\section{Séance 12 · Non supervisé et synthèse}
+\begin{frame}{12 · Clustering et ensembles}
+  \begin{itemize}
+    \item Le clustering cherche une structure sans cible fournie; le résultat dépend de la représentation et de la distance.
+    \item PCA projette les données dans des axes de variance; elle ne conserve pas nécessairement le sens métier.
+    \item Les ensembles combinent plusieurs estimateurs selon des règles de vote ou d'apprentissage.
+  \end{itemize}
+  \workedexample{Comparer deux segmentations en examinant stabilité, échelles et interprétabilité, pas uniquement un score interne.}
+\end{frame}
+\begin{frame}{12 · Communiquer une analyse reproductible}
+  \keyidea{Présenter question, données, préparation, protocole, résultats, limites et conditions de reproduction.}
+  \begin{itemize}
+    \item Séparer observations et recommandations.
+    \item Donner un comparateur et une incertitude lorsque possible.
+    \item Conserver code, versions, paramètres et sources de données.
+  \end{itemize}
+  \question{Quelle conclusion serait encore valide si les données changeaient légèrement?}
+\end{frame}
+
+\begin{frame}{Ressources de travail}
+  \begin{itemize}
+    \item Série vidéo : \url{https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq}
+    \item Tutoriels officiels NumPy, Pandas et scikit-learn.
+    \item Les fichiers de ce dépôt documentent les notebooks et les séances associées.
+  \end{itemize}
+  \vspace{0.3cm}
+  \begin{block}{Avant diffusion institutionnelle}
+    Faire valider les ECTS, le volume horaire, les prérequis et les modalités d'évaluation par l'équipe de formation.
+  \end{block}
+\end{frame}
+
+\end{document}
