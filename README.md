@@ -1,5 +1,5 @@
 # Python et apprentissage automatique
-
+Support de cours universitaire (cours magistral et travaux dirigés). Ce dépôt rassemble un parcours progressif de Python pour l'analyse de données et l'apprentissage automatique.
 ## Structure du dépôt
 
 ```text
@@ -11,26 +11,11 @@
 └── td/
     ├── HOW-TO.md                    # Guide d'utilisation et de compilation
     ├── README.md                    # Index des séances
-    ├── slides/                      # Présentation complète et générateur
-    ├── td01-variables-fonctions/
-    ├── td02-conditions-boucles/
-    ├── td03-collections/
-    ├── td04-modules-objets/
-    ├── td05-numpy-indexation/
-    ├── td06-calcul-statistiques/
-    ├── td07-visualisation/
-    ├── td08-pandas-exploration/
-    ├── td09-series-temporelles/
-    ├── td10-apprentissage-supervise/
-    ├── td11-validation-pretraitement/
-    └── td12-apprentissage-non-supervise/
+    └── slides/                      # Présentation complète et générateur
 ```
 
-Chaque dossier de séance contient le notebook de code et les diapositives du TD,
-ainsi que les notebooks sources associés à cette séance.
-
 ## Parcours étudiant
-
+Chaque dossier de séance contient le notebook de code et les diapositives du TD, ainsi que les notebooks sources associés à cette séance.
 | Séance | Cours magistral (CM) | Activité de TD | Présentation PowerPoint | Code du TD |
 |---|---|---|---|---|
 | 1 | Environnement Python, variables, types et fonctions | Tracer un programme et tester des fonctions | [TD01](td/td01-variables-fonctions/TD01-slides.pptx) | [TD01](td/td01-variables-fonctions/TD01-code.ipynb) |
@@ -53,11 +38,7 @@ Les notebooks de préparation corrigée et les extensions sont disponibles ici :
 
 ## Organisation d'une séance
 
-Chaque séance est prévue sur **3 heures** : 1 h 30 de CM, 15 minutes de pause et
-1 h 15 de TD. Le CM expose les concepts et leurs limites; le TD les met en
-pratique dans les notebooks issus de la série vidéo. La présentation de TD
-fournit les consignes, les étapes de raisonnement et des espaces de prise de
-notes. Les diagrammes sont fournis en source draw.io pour pouvoir être modifiés.
+Chaque séance est prévue sur **3 heures** : 1 h 30 de CM, 15 minutes de pause et 1 h 15 de TD. Le CM expose les concepts et leurs limites; le TD les met en pratique dans les notebooks issus de la série vidéo. La présentation de TD fournit les consignes, les étapes de raisonnement et des espaces de prise de notes.
 
 | Ressource | Contenu |
 |---|---|
@@ -75,8 +56,4 @@ diffusion officielle.
 
 ## References
 
-[1] Support de cours universitaire (cours magistral et travaux dirigés). Ce
-dépôt rassemble un parcours progressif de Python pour l'analyse de données et
-l'apprentissage automatique. Les notebooks existants suivent la série Python
-spécial Machine Learning de MachineLearnia.
-https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq
+[1] Série Python spécial Machine Learning de MachineLearnia. https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq
