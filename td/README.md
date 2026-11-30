@@ -1,8 +1,9 @@
 # Travaux dirigés
 
-Chaque TD se trouve dans son propre dossier. Il contient les notebooks sources
-de la séance, un notebook Jupyter de code assemblé à partir de ces sources et
-une présentation PowerPoint.
+Chaque TD se trouve dans son propre dossier. Chaque dossier contient les
+notebooks sources, un notebook Jupyter de code assemblé à partir de ces sources,
+une présentation PowerPoint et, lorsque nécessaire, les données locales dans
+`dataset/`.
 
 | Séance | Présentation | Code (notebook Jupyter) |
 |---|---|---|

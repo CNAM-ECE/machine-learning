@@ -16,17 +16,22 @@ Certains notebooks téléchargent des bibliothèques ou des données à l'exécu
 une connexion Internet peut donc être nécessaire. Les jeux de données externes
 peuvent changer ou devenir momentanément indisponibles.
 
-### Notebooks qui utilisent les fichiers du dépôt
+### Jeux de données locaux
 
-Les notebooks Scipy (16), Pandas (17) et séries temporelles (18) lisent des
-fichiers du dossier `Dataset/` à la racine du dépôt. Depuis un clone, lancer
-Jupyter depuis cette racine pour que les chemins de données fonctionnent. Dans
-Colab, téléverser les fichiers nécessaires dans un dossier nommé `Dataset` dans
-le panneau **Fichiers** :
+Chaque jeu de données se trouve dans le dossier `dataset/` du TD qui l'utilise.
+Ouvrir le notebook depuis le dépôt conserve ainsi les chemins relatifs :
 
-- Scipy : `bacteria.png`
-- Pandas : `titanic3 (3).xls`
-- Séries temporelles : `BTC-EUR.csv` et `ETH-EUR.csv`
+- TD06, Scipy : `td/td06-calcul-statistiques/dataset/bacteria.png`
+- TD08, Pandas : `td/td08-pandas-exploration/dataset/titanic3.xls`
+- TD09, séries temporelles :
+  `td/td09-series-temporelles/dataset/btc-eur.csv` et
+  `td/td09-series-temporelles/dataset/eth-eur.csv`
+- TD11, prétraitement :
+  `td/td11-validation-pretraitement/dataset/dataset.csv` et
+  `td/td11-validation-pretraitement/dataset/dataset.xlsx`
+
+Dans Colab, téléverser le dossier `dataset/` correspondant à côté du notebook
+ou conserver l'arborescence complète du dépôt avant d'exécuter les cellules.
 
 Le notebook Pandas lit un ancien classeur Excel `.xls`; si Colab indique qu'un
 moteur Excel manque, exécuter `!pip install xlrd`, puis relancer la cellule de

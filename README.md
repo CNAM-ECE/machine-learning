@@ -3,7 +3,6 @@ Support de cours universitaire (cours magistral et travaux dirigés). Ce dépôt
 ## Structure du dépôt
 
 ```text
-├── Dataset/                         # Données et ressources utilisées par les notebooks
 ├── lecture/
 │   ├── COURSE-PLAN.md               # Fiche pédagogique et progression
 │   ├── diagrams/                    # Sources des diagrammes du CM
@@ -11,8 +10,19 @@ Support de cours universitaire (cours magistral et travaux dirigés). Ce dépôt
 └── td/
     ├── HOW-TO.md                    # Guide d'utilisation et de compilation
     ├── README.md                    # Index des séances
-    └── slides/                      # Présentation complète et générateur
+    ├── slides/                      # Présentation complète et générateur
+    └── tdNN-*/dataset/              # Jeux de données placés près de leur TD
 ```
+
+Les jeux de données locaux sont placés dans un dossier `dataset/` à
+l'intérieur de la séance qui les utilise. Aucun dossier partagé n'est requis :
+
+- `td/td06-calcul-statistiques/dataset/bacteria.png`
+- `td/td08-pandas-exploration/dataset/titanic3.xls`
+- `td/td09-series-temporelles/dataset/btc-eur.csv`
+- `td/td09-series-temporelles/dataset/eth-eur.csv`
+- `td/td11-validation-pretraitement/dataset/dataset.csv`
+- `td/td11-validation-pretraitement/dataset/dataset.xlsx`
 
 ## Parcours étudiant
 Chaque dossier de séance contient le notebook de code et les diapositives du TD, ainsi que les notebooks sources associés à cette séance.

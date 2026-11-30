@@ -443,7 +443,7 @@ def build_td_notebook(index, session, folder):
             "Ce notebook rassemble les supports de code associés aux vidéos "
             "MachineLearnia. Exécuter les cellules dans l'ordre et compléter "
             "les exercices avant de consulter les cellules de solution.\n\n"
-            "Les fichiers nécessaires sont dans `Dataset/`. Pour Google Colab, "
+            "Les fichiers nécessaires sont dans `dataset/`. Pour Google Colab, "
             "suivre les instructions de `td/HOW-TO.md`.",
             f"td{index:02d}-intro",
         )
