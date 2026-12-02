@@ -1,112 +1,155 @@
-% beamerthemeCNAM.sty -- academic theme shared by the CNAM-ECE courses.
-% Layout follows the course presentation template: navy banner, gradient
-% title band, bold frame titles over a thin grey rule, red highlights,
-% grey key-message bands, references bottom-left, page number bottom-right.
+% beamerthemeCNAM.sty -- CNAM-ECE course theme (Beamer port of the CNAM red
+% presentation template, CNAM-ECE/thesis-presentation, MIT licence).
+% Red header bar with section on the right, red subtitle, footer with logo,
+% short title, framed slide counter and progress bar, section slides with a
+% progress bar, coloured boxes (Remarque, Astuce, Important, Question).
 % A copy lives next to each course's slides so every deck compiles on its own.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeCNAM}[2026/12/02 CNAM-ECE academic beamer theme]
+\ProvidesPackage{beamerthemeCNAM}[2026/12/02 CNAM-ECE red beamer theme]
 
 \mode<presentation>
 
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
-\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{amssymb}
+\RequirePackage{lmodern}
+\RequirePackage[default]{lato}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fontawesome5}
 \usefonttheme{professionalfonts}
-\renewcommand{\familydefault}{\sfdefault}
 
 % ---------------------------------------------------------------- palette
-\definecolor{cnamNavy}{HTML}{0B2E59}
-\definecolor{cnamBlue}{HTML}{1565C0}
-\definecolor{cnamSky}{HTML}{4285F4}
-\definecolor{cnamRed}{HTML}{CC0000}
-\definecolor{cnamGreen}{HTML}{3E8E41}
-\definecolor{cnamGold}{HTML}{E0A100}
-\definecolor{cnamInk}{HTML}{212121}
-\definecolor{cnamGrey}{HTML}{595959}
-\definecolor{cnamRule}{HTML}{9E9E9E}
-\definecolor{cnamBand}{HTML}{EEEEEE}
+\definecolor{cnamRed}{HTML}{C1002A}
+\definecolor{cnamGray}{HTML}{405A68}
+\definecolor{cnamGreen}{HTML}{1F883D}
+\definecolor{cnamBlue}{HTML}{0969DA}
+\definecolor{cnamPurple}{HTML}{8250DF}
+\definecolor{cnamBg}{HTML}{F5F7F7}     % gray lightened 95 %
+\definecolor{cnamBand}{HTML}{D9DEE1}   % gray lightened 80 %
+\definecolor{cnamRule}{HTML}{8C9CA4}   % gray lightened 40 %
+\definecolor{cnamInk}{HTML}{1A1A1A}
+\definecolor{cnamGrey}{HTML}{5F6B73}
 
-\setbeamercolor{normal text}{fg=cnamInk,bg=white}
-\setbeamercolor{structure}{fg=cnamInk}
+\setbeamercolor{background canvas}{bg=cnamBg}
+\setbeamercolor{normal text}{fg=cnamInk}
+\setbeamercolor{structure}{fg=cnamRed}
 \setbeamercolor{alerted text}{fg=cnamRed}
-\setbeamercolor{frametitle}{fg=black}
-\setbeamercolor{block title}{fg=cnamNavy,bg=cnamBand}
-\setbeamercolor{block body}{fg=cnamInk,bg=cnamBand!55}
-\setbeamercolor{block title example}{fg=white,bg=cnamSky}
-\setbeamercolor{block body example}{fg=cnamInk,bg=cnamSky!7}
-\setbeamercolor{block title alerted}{fg=white,bg=cnamRed}
-\setbeamercolor{block body alerted}{fg=cnamInk,bg=cnamRed!5}
+\setbeamercolor{item}{fg=cnamRed}
+\setbeamercolor{frametitle}{fg=white,bg=cnamRed}
+\setbeamercolor{framesubtitle}{fg=cnamRed}
+\setbeamercolor{title}{fg=cnamInk}
+\setbeamercolor{block title}{fg=cnamRed,bg=cnamRed!18!white}
+\setbeamercolor{block body}{fg=cnamInk,bg=cnamBg}
 
-\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
-\setbeamerfont{block title}{series=\bfseries,size=\small}
-\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize item}{\textbullet}
-\setbeamertemplate{itemize subitem}{\textendash}
-\setbeamertemplate{enumerate items}[default]
-\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+\setbeamertemplate{itemize subitem}{\tiny\raisebox{0.35ex}{$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{section in toc}{%
+  \leavevmode{\color{cnamRed}\inserttocsectionnumber.}\ {\color{cnamInk}\inserttocsection}\par\medskip}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamersize{text margin left=0.8cm,text margin right=0.8cm}
 
 % ------------------------------------------------------ user-facing hooks
-\def\insertbanner{}
-\newcommand{\banner}[1]{\def\insertbanner{#1}}
+\newcommand{\cnamsectionlabel}{\insertsectionhead}   % right side of the header
+\newcommand{\cnamlogo}{lecnam.png}
 \newcommand{\hl}[1]{\textcolor{cnamRed}{#1}}
-\newcommand{\keymessage}[1]{%
-  \par\vspace{0.15cm}\noindent
-  \makebox[\linewidth][c]{\colorbox{cnamBand}{%
-    \parbox{\dimexpr\paperwidth-2\fboxsep\relax}{\centering
-      \vspace{0.18cm}\bfseries #1\par\vspace{0.18cm}}}}%
-  \par\vspace{0.15cm}}
 \newcommand{\slideref}[1]{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=south west,font=\tiny,text=cnamGrey,text width=0.82\paperwidth,
-      align=left,inner sep=0pt] at ([xshift=0.45cm,yshift=0.22cm]current page.south west) {#1};
+      align=left,inner sep=0pt] at ([xshift=0.8cm,yshift=0.85cm]current page.south west) {#1};
   \end{tikzpicture}}
+
+% Total number of sections, written to the .aux for the section progress bar.
+\providecommand{\cnamtotalsections}{1}
+\AtEndDocument{\immediate\write\@auxout{\string\gdef\string\cnamtotalsections{\arabic{section}}}}
+
+% ------------------------------------------------------------------ boxes
+% \begin{cnambox}{colour}{icon}{title} ... \end{cnambox}
+\newtcolorbox{cnambox}[3]{enhanced,frame hidden,sharp corners=west,arc=6pt,
+  borderline west={2.2pt}{0pt}{#1},colback=cnamBg,colbacktitle=#1!18!white,
+  coltitle=#1,fonttitle=\bfseries\small,fontupper=\small,
+  title={#2\ \ #3},left=7pt,right=6pt,top=2pt,bottom=3pt,boxsep=2pt,
+  toptitle=1pt,bottomtitle=1pt,before skip=5pt,after skip=5pt}
+\newcommand{\remarque}[1]{\begin{cnambox}{cnamRed}{\faInfoCircle}{Remarque}#1\end{cnambox}}
+\newcommand{\astuce}[2][Astuce]{\begin{cnambox}{cnamGreen}{\faLightbulb[regular]}{#1}#2\end{cnambox}}
+\newcommand{\important}[2][Important]{\begin{cnambox}{cnamBlue}{\faExclamationCircle}{#1}#2\end{cnambox}}
+\newcommand{\questionbox}[1]{\begin{cnambox}{cnamPurple}{\faQuestionCircle}{Question}#1\end{cnambox}}
+\newcommand{\keymessage}[1]{\important[À retenir]{#1}}
+% Emphasised equation box.
+\newcommand{\boxeq}[1]{\begin{center}\tcbox[colback=cnamBand,colframe=cnamGray!80!white,
+  boxrule=0.6pt,arc=3pt,left=5pt,right=5pt,top=2pt,bottom=2pt,on line]{#1}\end{center}}
 
 % ------------------------------------------------------------- frame title
 \defbeamertemplate*{frametitle}{cnam}{%
-  \vskip0.25cm
-  \begin{minipage}{\textwidth}
-    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle
-     \ {\mdseries\color{cnamGrey}\insertframesubtitle}}\par
-    \vskip-1pt{\color{cnamRule}\rule{0.84\paperwidth}{0.5pt}}
-  \end{minipage}\vskip0.1cm}
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.62cm,dp=0.24cm,leftskip=0.35cm,rightskip=0.35cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\hfill
+    \ifnum\c@section>0{\footnotesize\bfseries\cnamsectionlabel}\fi%
+  \end{beamercolorbox}%
+  \ifx\insertframesubtitle\@empty\else
+    \par\vskip0.12cm
+    {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\hspace*{0.35cm}\insertframesubtitle\par}%
+  \fi}
+\defbeamertemplate*{headline}{cnam}{}
 
 % ---------------------------------------------------------------- footline
 \defbeamertemplate*{footline}{cnam}{%
-  \leavevmode\hfill{\fontsize{7}{8}\selectfont\color{cnamGrey}\insertframenumber}%
-  \hspace*{0.45cm}\vskip0.22cm}
+  \leavevmode
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,0.72cm);
+    \IfFileExists{\cnamlogo}{\node[anchor=west,inner sep=0pt] at (0.35cm,0.4cm)
+      {\includegraphics[height=0.42cm]{\cnamlogo}};}{}
+    \node[text=cnamRed,font=\scriptsize\bfseries] at (0.5\paperwidth,0.4cm) {\insertshorttitle};
+    \node[draw=cnamRed,line width=0.9pt,rounded corners=2.5pt,text=cnamRed,font=\scriptsize\bfseries,
+      minimum width=1.15cm,inner ysep=1.6pt,anchor=east] at ([xshift=-0.35cm]\paperwidth,0.4cm)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+    \fill[cnamRule] (0,0) rectangle (\paperwidth,2pt);
+    \pgfmathsetmacro{\cnamratio}{min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+    \fill[cnamRed] (0,0) rectangle ({\cnamratio*\paperwidth},2pt);
+  \end{tikzpicture}}
 
 % -------------------------------------------------------------- title page
 \defbeamertemplate*{title page}{cnam}{%
   \begin{tikzpicture}[remember picture,overlay]
-    \ifx\insertbanner\@empty\else
-      \fill[cnamNavy] ([xshift=1.3cm,yshift=-0.22cm]current page.north west)
-        rectangle ([xshift=-1.3cm,yshift=-0.95cm]current page.north east);
-      \node[text=white,font=\large\bfseries] at ([yshift=-0.585cm]current page.north) {\insertbanner};
-    \fi
-    \node at ([yshift=-2.05cm]current page.north) {\inserttitlegraphic};
-    \shade[inner color=cnamBlue!85!white,outer color=cnamNavy]
-      ([yshift=-3.25cm]current page.north west) rectangle ([yshift=-5.85cm]current page.north east);
-    \shade[top color=cnamNavy!45,bottom color=white]
-      ([yshift=-5.85cm]current page.north west) rectangle ([yshift=-6.35cm]current page.north east);
-    \node[text=white,font=\LARGE\bfseries,align=center,text width=0.9\paperwidth]
-      at ([yshift=-4.55cm]current page.north) {\inserttitle
-        \ifx\insertsubtitle\@empty\else\\[0.12cm]{\large\mdseries\insertsubtitle}\fi};
-    \node[anchor=north west,align=left,text width=0.72\paperwidth,font=\normalsize]
-      at ([xshift=0.95cm,yshift=-6.55cm]current page.north west)
-      {\insertauthor\\[0.12cm]{\footnotesize\insertinstitute}%
-       \ifx\insertdate\@empty\else\\[0.05cm]{\footnotesize\color{cnamGrey}\insertdate}\fi};
-  \end{tikzpicture}}
+    \IfFileExists{\cnamlogo}{\node[anchor=north east,inner sep=0pt]
+      at ([xshift=-1.1cm,yshift=-0.7cm]current page.north east) {\includegraphics[height=1.15cm]{\cnamlogo}};}{}
+  \end{tikzpicture}%
+  \vspace*{0.9cm}
+  \begin{center}
+    {\color{cnamRed}\rule{0.86\paperwidth}{1.1pt}}\par\vspace{0.28cm}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vspace{0.12cm}{\usebeamerfont{subtitle}\color{cnamGrey}\insertsubtitle\par}\fi
+    \vspace{0.22cm}{\color{cnamRed}\rule{0.86\paperwidth}{1.1pt}}\par\vspace{0.35cm}
+    {\bfseries\insertauthor\par}\vspace{0.08cm}
+    {\footnotesize\insertinstitute\par}
+    \ifx\insertdate\@empty\else\vspace{0.05cm}{\footnotesize\color{cnamGrey}\insertdate\par}\fi
+  \end{center}}
 
-% --------------------------------------------------- section divider frame
+% ---------------------------------------------------- section divider frame
 \AtBeginSection[]{%
   \begin{frame}[plain,noframenumbering]
     \begin{tikzpicture}[remember picture,overlay]
-      \fill[cnamBand] ([yshift=-3.1cm]current page.north west) rectangle ([yshift=-5.9cm]current page.north east);
-      \fill[cnamNavy] ([yshift=-3.1cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-5.9cm]current page.north west);
-      \node[anchor=west,font=\Large\bfseries,text=cnamInk,text width=0.85\paperwidth]
-        at ([xshift=1.0cm,yshift=-4.5cm]current page.north west) {\insertsectionhead};
+      \coordinate (L) at ([xshift=0.1\paperwidth,yshift=-0.2cm]current page.west);
+      \node[anchor=south west,inner sep=0pt,text width=0.8\paperwidth,align=left]
+        at ([yshift=0.22cm]L) {{\small\bfseries\color{cnamRed}\cnamsectionlabel}\\[0.12cm]
+          {\Large\bfseries\color{cnamInk}\insertsectionhead}};
+      \fill[cnamRule] (L) rectangle ([xshift=0.8\paperwidth,yshift=-2pt]L);
+      \pgfmathsetmacro{\cnamsecratio}{min(1,\thesection/max(1,\cnamtotalsections))}
+      \fill[cnamRed] (L) rectangle ([xshift={0.8*\cnamsecratio*\paperwidth},yshift=-2pt]L);
     \end{tikzpicture}
   \end{frame}}
+
+% ------------------------------------------------------- outline and focus
+\newcommand{\focusframe}[1]{%
+  {\setbeamercolor{background canvas}{bg=cnamRed}
+   \begin{frame}[plain,noframenumbering]
+     \centering\color{white}\Large\bfseries #1
+   \end{frame}}}
 
 \mode<all>

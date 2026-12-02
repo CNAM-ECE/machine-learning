@@ -1,6 +1,6 @@
 % Cours magistral : Fondamentaux de l'apprentissage automatique
 % Source Beamer autonome; compilation conseillee avec latexmk -pdf.
-\documentclass[aspectratio=169,11pt,t]{beamer}
+\documentclass[aspectratio=169,11pt]{beamer}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -9,13 +9,12 @@
 \usetheme{CNAM}
 
 % Pedagogical boxes, aligned with the course template.
-\newcommand{\keyidea}[1]{\keymessage{#1}}
-\newcommand{\workedexample}[1]{%
-  \begin{exampleblock}{Exemple raisonné}#1\end{exampleblock}}
-\newcommand{\question}[1]{\par\smallskip\hl{\textbf{Question :}} #1\par}
+\newcommand{\keyidea}[1]{\important[À retenir]{#1}}
+\newcommand{\workedexample}[1]{\astuce[Exemple raisonné]{#1}}
+\newcommand{\question}[1]{\questionbox{#1}}
+\renewcommand{\cnamsectionlabel}{Séance~\insertsectionnumber}
 
-\banner{CNAM-ECE \textperiodcentered{} Fondamentaux de l'apprentissage automatique}
-\title{Fondamentaux de\\l'apprentissage automatique}
+\title[Fondamentaux de l'apprentissage automatique]{Fondamentaux de\\l'apprentissage automatique}
 \subtitle{Cours magistral : 12 séances}
 \author{Équipe enseignante}
 \institute{CNAM-ECE}
@@ -23,8 +22,15 @@
 
 \begin{document}
 
-\begin{frame}[plain]
+\begin{frame}[plain,noframenumbering]
   \titlepage
+\end{frame}
+
+\begin{frame}{Sommaire}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\small\tableofcontents[sections={1-6}]\end{column}
+    \begin{column}{0.48\textwidth}\small\tableofcontents[sections={7-12}]\end{column}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{Acquis d'apprentissage visés}
@@ -55,7 +61,7 @@
   \end{itemize}
 \end{frame}
 
-\section{Séance 1 : Python (valeurs et fonctions)}
+\section{Python (valeurs et fonctions)}
 \begin{frame}{1 : Variables, expressions et types}
   \begin{itemize}
     \item Une variable associe un nom à une valeur; le type détermine les opérations définies.
@@ -74,7 +80,7 @@
   \question{Que doit retourner une fonction si la quantité vaut zéro? La règle appartient au problème, pas à Python.}
 \end{frame}
 
-\section{Séance 2 : Contrôle et algorithmes}
+\section{Contrôle et algorithmes}
 \begin{frame}{2 : Conditions et boucles}
   \begin{itemize}
     \item \texttt{if/elif/else} sélectionne une branche selon une condition booléenne.
@@ -93,7 +99,7 @@
   \question{Quelle condition garantit que la boucle termine?}
 \end{frame}
 
-\section{Séance 3 : Collections et transformations}
+\section{Collections et transformations}
 \begin{frame}{3 : Séquences et dictionnaires}
   \begin{itemize}
     \item Les listes sont ordonnées et modifiables; les tuples sont ordonnés et immuables.
@@ -112,7 +118,7 @@
   \question{Quelle structure de données rend la recherche d'une valeur plus explicite?}
 \end{frame}
 
-\section{Séance 4 : Modules et objets}
+\section{Modules et objets}
 \begin{frame}{4 : Réutiliser et structurer le code}
   \begin{itemize}
     \item Un module regroupe du code réutilisable; l'import rend ses fonctions disponibles.
@@ -131,7 +137,7 @@
   \question{Quels changements d'état une méthode est-elle autorisée à effectuer?}
 \end{frame}
 
-\section{Séance 5 : NumPy (tableaux et sélection)}
+\section{NumPy (tableaux et sélection)}
 \begin{frame}{5 : Représenter les données avec NumPy}
   \begin{itemize}
     \item Un \texttt{ndarray} est un tableau homogène caractérisé par sa forme et son type.
@@ -150,7 +156,7 @@
   \question{La sélection conserve-t-elle la dimension des observations?}
 \end{frame}
 
-\section{Séance 6 : Calcul numérique}
+\section{Calcul numérique}
 \begin{frame}{6 : Statistiques et broadcasting}
   \begin{itemize}
     \item Les statistiques résument une distribution; moyenne et médiane ne répondent pas aux mêmes sensibilités.
@@ -169,7 +175,7 @@
   \question{Sur quel axe la moyenne est-elle calculée, et que signifie cet axe?}
 \end{frame}
 
-\section{Séance 7 : Visualisation}
+\section{Visualisation}
 \begin{frame}{7 : Construire une figure lisible}
   \begin{itemize}
     \item Une figure associe des données à des encodages visuels : position, longueur, couleur et forme.
@@ -188,7 +194,7 @@
   \question{Quel autre graphique pourrait contredire votre première interprétation?}
 \end{frame}
 
-\section{Séance 8 : Pandas et exploration}
+\section{Pandas et exploration}
 \begin{frame}{8 : Tables et qualité des données}
   \begin{itemize}
     \item Un DataFrame associe des colonnes nommées à des observations indexées.
@@ -207,7 +213,7 @@
   \question{Quelles observations seraient supprimées par votre règle, et pourquoi?}
 \end{frame}
 
-\section{Séance 9 : Temps et distributions}
+\section{Temps et distributions}
 \begin{frame}{9 : Séries temporelles}
   \begin{itemize}
     \item Un index temporel permet d'aligner, filtrer et rééchantillonner des observations.
@@ -226,7 +232,7 @@
   \question{Une moyenne glissante masque-t-elle un changement rapide?}
 \end{frame}
 
-\section{Séance 10 : Apprentissage supervisé}
+\section{Apprentissage supervisé}
 \begin{frame}{10 : De la question au modèle}
   \begin{itemize}
     \item Un problème supervisé associe variables descriptives $X$ à une cible $y$ connue.
@@ -245,7 +251,7 @@
   \question{Quel coût relatif associez-vous aux faux positifs et aux faux négatifs?}
 \end{frame}
 
-\section{Séance 11 : Évaluation et prétraitement}
+\section{Évaluation et prétraitement}
 \begin{frame}{11 : Validation et fuite de données}
   \begin{itemize}
     \item L'évaluation estime la généralisation sur des données non utilisées pour ajuster le modèle.
@@ -264,7 +270,7 @@
   \question{Quelle étape de votre pipeline a appris une statistique depuis les données?}
 \end{frame}
 
-\section{Séance 12 : Non supervisé et synthèse}
+\section{Non supervisé et synthèse}
 \begin{frame}{12 : Clustering et ensembles}
   \begin{itemize}
     \item Le clustering cherche une structure sans cible fournie; le résultat dépend de la représentation et de la distance.
@@ -294,5 +300,7 @@
     Faire valider les ECTS, le volume horaire, les prérequis et les modalités d'évaluation par l'équipe de formation.
   \end{block}
 \end{frame}
+
+\focusframe{Merci de votre attention\\[0.4cm]Questions ?}
 
 \end{document}
