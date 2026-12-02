@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build the deep-learning TD notebooks from the MachineLearnia sources.
+"""Refresh the theory notes of the deep-learning TD notebooks in place.
 
-For each TD folder this script
-1. removes stored outputs from the source notebook (in place);
-2. writes ``TDnn-code.ipynb``: Colab badge, objectives, theory summary,
-   the source cells with short theory notes (equations) inserted just
-   before the code they explain, and closing exercises.
+Each ``TDnn-code.ipynb`` holds the MachineLearnia video code (cells whose id
+is ``dl-tdNN-cell-*``). This script keeps those cells, clears their outputs and
+rebuilds everything around them from ``SESSIONS``: Colab badge, objectives,
+theory summary, notes (equations) placed just before the code they explain,
+and closing exercises. Edit ``SESSIONS``, then run:
 
-Usage: python deep-learning/td/build_td_notebooks.py
+    python deep-learning/td/build_td_notebooks.py
 """
 
 import copy
@@ -220,22 +220,19 @@ def note_markdown(note):
     return "\n".join(f"> {line}" if line.strip() else ">" for line in lines)
 
 
-def strip_source_outputs(path):
-    """Remove stored outputs from a source notebook so the repository stays light."""
+def code_cells(path, prefix):
+    """Cells of the video code kept in the TD notebook (generated cells removed)."""
     nb = json.loads(path.read_text(encoding="utf-8"))
-    for cell in nb["cells"]:
-        if cell["cell_type"] == "code":
-            cell["outputs"] = []
-            cell["execution_count"] = None
-    path.write_text(json.dumps(nb, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return nb
+    return [c for c in nb["cells"] if c.get("id", "").startswith(f"{prefix}-cell-")]
 
 
 def build(index, session):
     folder = COURSE / "td" / session["folder"]
-    source = strip_source_outputs(folder / session["source"])
     out = folder / f"TD{index:02d}-code.ipynb"
     prefix = f"dl-td{index:02d}"
+    source = {"cells": code_cells(out, prefix)}
+    if not source["cells"]:
+        raise ValueError(f"{out}: no code cells found")
     colab = f"{REPO_URL}/{out.relative_to(ROOT).as_posix()}"
 
     cells = [
@@ -264,6 +261,8 @@ def build(index, session):
 
     if pending:
         raise ValueError(f"{session['folder']}: markers not found {list(pending)}")
+    if session.get("stop_at"):
+        cells.append(md("> L'exercice *Chat vs Chien* de la vidéo est traité au TD02.", f"{prefix}-stop"))
 
     cells.append(md("## Exercices\n\n" + "\n".join(f"{n}. {q}" for n, q in enumerate(session["exercises"], 1)),
                     f"{prefix}-exercises"))

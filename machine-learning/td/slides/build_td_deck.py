@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Build course-wide and per-session TD presentations and notebooks."""
+"""Build the course-wide and per-session TD presentations (PowerPoint)."""
 
-import copy
-import json
 from pathlib import Path
-import re
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -415,91 +412,6 @@ def add_activity(prs, index, session, page):
     )
 
 
-def add_notebook_cell(cell_type, source, cell_id):
-    return {
-        "cell_type": cell_type,
-        "id": cell_id,
-        "metadata": {},
-        "source": source.splitlines(keepends=True),
-        **({"execution_count": None, "outputs": []} if cell_type == "code" else {}),
-    }
-
-
-def build_td_notebook(index, session, folder):
-    notebook_path = folder / f"TD{index:02d}-code.ipynb"
-    colab_url = (
-        "https://colab.research.google.com/github/CNAM-ECE/machine-learning/"
-        f"blob/master/{notebook_path.relative_to(ROOT).as_posix()}"
-    )
-    cells = [
-        add_notebook_cell(
-            "markdown",
-            f"[![Ouvrir dans Google Colab](https://colab.research.google.com/assets/colab-badge.svg)]({colab_url})",
-            f"td{index:02d}-colab",
-        ),
-        add_notebook_cell(
-            "markdown",
-            f"# TD {index:02d} : {session['title']}\n\n"
-            f"**Objectif :** {session['goal']}\n\n"
-            "Ce notebook rassemble les supports de code associés aux vidéos "
-            "MachineLearnia. Exécuter les cellules dans l'ordre et compléter "
-            "les exercices avant de consulter les cellules de solution.\n\n"
-            "Les fichiers nécessaires sont dans `dataset/`. Pour Google Colab, "
-            "suivre les instructions de `machine-learning/td/HOW-TO.md`.",
-            f"td{index:02d}-intro",
-        )
-    ]
-
-    for source_name in session["notebooks"]:
-        source_path = folder / source_name
-        if not source_path.is_file():
-            raise FileNotFoundError(f"TD source notebook not found: {source_path}")
-        source_notebook = json.loads(source_path.read_text(encoding="utf-8"))
-        cells.append(
-            add_notebook_cell(
-                "markdown",
-                f"## Ressource vidéo : {source_name}",
-                f"td{index:02d}-source-{len(cells):03d}",
-            )
-        )
-        for source_cell in source_notebook["cells"]:
-            text = "".join(source_cell.get("source", []))
-            if "colab.research.google.com/assets/colab-badge" in text:
-                continue
-            cell = copy.deepcopy(source_cell)
-            cell_id = f"td{index:02d}-cell-{len(cells):04d}"
-            cell["id"] = cell_id
-            cell["metadata"] = {
-                key: value
-                for key, value in cell.get("metadata", {}).items()
-                if key == "tags"
-            }
-            if cell["cell_type"] == "code":
-                cell["execution_count"] = None
-                cell["outputs"] = []
-            cells.append(cell)
-
-    notebook = {
-        "cells": cells,
-        "metadata": {
-            "colab": {"provenance": [], "toc_visible": True},
-            "kernelspec": {
-                "display_name": "Python 3",
-                "language": "python",
-                "name": "python3",
-            },
-            "language_info": {"name": "python"},
-        },
-        "nbformat": 4,
-        "nbformat_minor": 5,
-    }
-    notebook_path.write_text(
-        json.dumps(notebook, ensure_ascii=False, indent=1) + "\n",
-        encoding="utf-8",
-    )
-    return notebook_path
-
-
 def configure_presentation():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -531,10 +443,9 @@ def main():
         folder = COURSE / "td" / f"td{index:02d}-{TD_SLUGS[index - 1]}"
         folder.mkdir(parents=True, exist_ok=True)
         build_session_presentation(index, session, folder)
-        build_td_notebook(index, session, folder)
     prs.save(OUT)
     print(f"Created {OUT} ({len(prs.slides)} slides)")
-    print(f"Created per-session presentations and notebooks for {len(SESSIONS)} TDs")
+    print(f"Created per-session presentations for {len(SESSIONS)} TDs")
 
 
 if __name__ == "__main__":
