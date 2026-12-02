@@ -14,7 +14,8 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.util import Inches, Pt
 
 
-ROOT = Path(__file__).resolve().parents[2]
+COURSE = Path(__file__).resolve().parents[2]
+ROOT = COURSE.parent
 OUT = Path(__file__).with_name("TD-Python-Machine-Learning.pptx")
 TD_SLUGS = [
     "variables-fonctions",
@@ -203,7 +204,7 @@ SESSIONS = [
     {
         "title": "Prétraitement, validation et sélection",
         "notebooks": [
-            "21 - Sklearn : Model Selection.ipynb",
+            "21 - Sklearn - Model Selection.ipynb",
             "22 - Sklearn Pre-processing.ipynb",
             "23 - Sklearn Feature Selection.ipynb",
             "28 - Prétraitement de données (Corrigé).ipynb",
@@ -222,11 +223,11 @@ SESSIONS = [
     {
         "title": "Non supervisé, ensembles et synthèse",
         "notebooks": [
-            "24 - Sklearn : Apprentissage Non-supervisé.ipynb",
+            "24 - Sklearn - Apprentissage Non-supervisé.ipynb",
             "25 - Sklearn Ensemble Learning.ipynb",
             "29 - Modelisation.ipynb",
-            "Bonus : Pipelines Composites.ipynb",
-            "Bonus : Sklearn Imputers.ipynb",
+            "Bonus - Pipelines Composites.ipynb",
+            "Bonus - Sklearn Imputers.ipynb",
         ],
         "goal": "Comparer des approches et présenter une analyse reproductible.",
         "concepts": ["Clustering", "Ensemble", "Reproductibilité"],
@@ -444,7 +445,7 @@ def build_td_notebook(index, session, folder):
             "MachineLearnia. Exécuter les cellules dans l'ordre et compléter "
             "les exercices avant de consulter les cellules de solution.\n\n"
             "Les fichiers nécessaires sont dans `dataset/`. Pour Google Colab, "
-            "suivre les instructions de `td/HOW-TO.md`.",
+            "suivre les instructions de `machine-learning/td/HOW-TO.md`.",
             f"td{index:02d}-intro",
         )
     ]
@@ -527,7 +528,7 @@ def main():
         page = 2 + (index - 1) * 2
         add_session_intro(prs, index, session, page)
         add_activity(prs, index, session, page + 1)
-        folder = ROOT / "td" / f"td{index:02d}-{TD_SLUGS[index - 1]}"
+        folder = COURSE / "td" / f"td{index:02d}-{TD_SLUGS[index - 1]}"
         folder.mkdir(parents=True, exist_ok=True)
         build_session_presentation(index, session, folder)
         build_td_notebook(index, session, folder)

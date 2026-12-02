@@ -50,13 +50,13 @@ varier selon le logiciel.
 Les notes du présentateur contiennent des indications pour l'enseignant; chaque
 diapositive comporte également un espace de notes pour les étudiants. Une
 présentation complète des 12 séances est aussi disponible dans
-`td/slides/TD-Python-Machine-Learning.pptx`.
+`machine-learning/td/slides/TD-Python-Machine-Learning.pptx`.
 
 Pour reconstruire le PowerPoint :
 
 ```bash
-python -m pip install -r td/slides/requirements.txt
-python td/slides/build_td_deck.py
+python -m pip install -r machine-learning/td/slides/requirements.txt
+python machine-learning/td/slides/build_td_deck.py
 ```
 
 Le script reconstruit le fichier PowerPoint complet et les 12 paires de
@@ -71,11 +71,11 @@ Le cours magistral est écrit avec Beamer. Depuis la racine du dépôt, compiler
 avec une distribution LaTeX contenant Beamer et TikZ :
 
 ```bash
-latexmk -pdf -cd lecture/slides/course-lectures.tex
+latexmk -pdf -cd machine-learning/lecture/slides/course-lectures.tex
 ```
 
 Les sources du diagramme restent modifiables dans diagrams.net / draw.io :
-ouvrir `lecture/diagrams/python-data-workflow.drawio`, puis exporter une image
+ouvrir `machine-learning/lecture/diagrams/python-data-workflow.drawio`, puis exporter une image
 ou un PDF si nécessaire.
 
 ## 4. Icônes Flaticon et droits d'utilisation
@@ -92,7 +92,7 @@ Le diagramme draw.io fourni est autonome et n'intègre pas d'image externe.
 
 ## 5. Adaptation institutionnelle
 
-Avant la diffusion, compléter dans `lecture/COURSE-PLAN.md` le diplôme, le
+Avant la diffusion, compléter dans `machine-learning/lecture/COURSE-PLAN.md` le diplôme, le
 semestre, l'année, le responsable, les ECTS et les règles d'évaluation. Les
 durées et acquis proposés sont un cadre pédagogique à faire valider par l'équipe
 responsable de la formation.
