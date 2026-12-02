@@ -15,10 +15,10 @@ Supports de cours universitaires en deux parcours successifs. Chaque parcours co
     ├── lecture/  td/  notes/
 ```
 
-| Parcours | Contenu | Point d'entrée |
-|---|---|---|---|
-| Python et apprentissage automatique | Python, NumPy, Pandas, Matplotlib, apprentissage supervisé et non supervisé, validation | [machine-learning/README.md](machine-learning/README.md) |
-| Deep Learning | Neurone artificiel, descente de gradient, rétropropagation, réseaux profonds, Keras | [deep-learning/README.md](deep-learning/README.md) |
+| N° | Parcours | Thèmes principaux | Accès |
+|:--:|:--|:--|:--:|
+| 1 | **Fondamentaux de l'apprentissage automatique** | Python · NumPy · Pandas · Matplotlib · apprentissage supervisé et non supervisé · validation | [Ouvrir →](machine-learning/README.md) |
+| 2 | **Deep Learning** | Neurone artificiel · descente de gradient · rétropropagation · réseaux profonds · Keras | [Ouvrir →](deep-learning/README.md) |
 
 Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier.
 

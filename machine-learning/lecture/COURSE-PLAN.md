@@ -1,10 +1,10 @@
-# Fiche pédagogique — Python et apprentissage automatique
+# Fiche pédagogique — Fondamentaux de l'apprentissage automatique
 
 ## Identification du cours
 
 | Champ | Valeur |
 |---|---|
-| Intitulé | Python pour l'analyse de données et l'apprentissage automatique |
+| Intitulé | Fondamentaux de l'apprentissage automatique |
 | Niveau / diplôme | À définir par l'établissement |
 | Semestre / année universitaire | À renseigner |
 | Responsable pédagogique | À renseigner |

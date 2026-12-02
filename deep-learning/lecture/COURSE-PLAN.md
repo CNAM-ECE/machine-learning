@@ -11,7 +11,7 @@
 | Volume horaire proposé | 6 séances × 3 h = 18 h de présence |
 | Répartition par séance | 1 h 30 CM + 15 min de pause + 1 h 15 TD |
 | ECTS | À valider selon la maquette de formation |
-| Prérequis | Cours *Python et apprentissage automatique* (NumPy, scikit-learn); dérivées et produit matriciel |
+| Prérequis | Cours *Fondamentaux de l'apprentissage automatique* (NumPy, scikit-learn); dérivées et produit matriciel |
 
 ## Acquis d'apprentissage visés
 

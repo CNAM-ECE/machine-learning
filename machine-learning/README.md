@@ -1,4 +1,4 @@
-# Python et apprentissage automatique
+# Fondamentaux de l'apprentissage automatique
 [← Retour à l'accueil](../README.md)
 
 Support de cours universitaire (cours magistral, travaux dirigés et notes) : un parcours progressif de Python pour l'analyse de données et l'apprentissage automatique. Il prépare au parcours [Deep Learning](../deep-learning/README.md).

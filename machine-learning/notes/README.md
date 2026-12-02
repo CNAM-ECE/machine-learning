@@ -1,4 +1,4 @@
-# Notes théoriques : Python et apprentissage automatique
+# Notes théoriques : Fondamentaux de l'apprentissage automatique
 
 Ce dossier accueille les notes de cours détaillées (démonstrations,
 compléments et exercices corrigés). Les diapositives et notebooks de TD restent

@@ -365,7 +365,7 @@ def add_cover(prs):
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = BLUE
     add_text(slide, "TRAVAUX DIRIGÉS", 0.82, 0.75, 6.0, 0.4, 14, RGBColor(184, 224, 242), True)
-    add_text(slide, "Python pour l'analyse\nde données et le\nmachine learning",
+    add_text(slide, "Fondamentaux de\nl'apprentissage\nautomatique",
              0.82, 1.48, 10.9, 2.15, 32, WHITE, True)
     add_text(slide, "12 séances (activités guidées et prise de notes intégrée)",
              0.87, 4.12, 10.6, 0.5, 17, WHITE)
@@ -521,7 +521,7 @@ def build_session_presentation(index, session, folder):
 
 def main():
     prs = configure_presentation()
-    prs.core_properties.title = "Python pour l'analyse de données et le machine learning — TD"
+    prs.core_properties.title = "Fondamentaux de l'apprentissage automatique — TD"
     prs.core_properties.subject = "Support universitaire de travaux dirigés avec notes pédagogiques"
     add_cover(prs)
     for index, session in enumerate(SESSIONS, start=1):
