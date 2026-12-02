@@ -1,11 +1,6 @@
 # Apprentissage automatique et Deep Learning (CNAM-ECE)
 
-Supports de cours universitaires en deux parcours successifs. Le premier mène
-de la programmation Python à une démarche complète d'analyse et de
-modélisation avec scikit-learn. Le second construit les réseaux de neurones à
-partir de leurs équations, les implémente en NumPy, puis passe à Keras.
-
-Chaque parcours contient trois dossiers :
+Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
 - **`lecture/`** : fiche pédagogique, diapositives Beamer (thème commun
   `beamerthemeCNAM.sty`) et schémas draw.io éditables;
@@ -40,52 +35,46 @@ Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier
 
 - Ouvrir les schémas `.drawio` dans [diagrams.net](https://app.diagrams.net).
 
-## Pour aller plus loin
+## Cours en ligne
 
-### Cours en ligne
+1. [Machine Learning Specialization — A. Ng](https://www.coursera.org/specializations/machine-learning-introduction)
+2. [Deep Learning Specialization — DeepLearning.AI](https://www.coursera.org/specializations/deep-learning)
+3. [FIDLE — CNRS / MIAI](https://fidle.cnrs.fr)
+4. [Practical Deep Learning for Coders — fast.ai](https://course.fast.ai)
+5. [CS229 Machine Learning — Stanford](https://cs229.stanford.edu)
+6. [CS231n Deep Learning for Computer Vision — Stanford](https://cs231n.stanford.edu)
+7. [MIT 6.S191 Introduction to Deep Learning](http://introtodeeplearning.com)
+8. [Kaggle Learn](https://www.kaggle.com/learn)
 
-| Ressource | Niveau | Intérêt |
-|---|---|---|
-| [Machine Learning Specialization](https://www.coursera.org/specializations/machine-learning-introduction), A. Ng | Débutant | Bases mathématiques et intuition des modèles classiques |
-| [Deep Learning Specialization](https://www.coursera.org/specializations/deep-learning), DeepLearning.AI | Intermédiaire | Même notation que le cours de Deep Learning ($W^{[c]}$, $dZ^{[c]}$) |
-| [FIDLE](https://fidle.cnrs.fr), CNRS / MIAI | Intermédiaire | Formation en français, du réseau dense aux transformers |
-| [Practical Deep Learning for Coders](https://course.fast.ai), fast.ai | Intermédiaire | Approche par projets, PyTorch |
-| [CS229](https://cs229.stanford.edu) et [CS231n](https://cs231n.stanford.edu), Stanford | Avancé | Fondements théoriques; réseaux convolutifs pour la vision |
-| [MIT 6.S191](http://introtodeeplearning.com) | Intermédiaire | Panorama court et à jour, avec TP |
-| [Kaggle Learn](https://www.kaggle.com/learn) | Débutant | Micro-cours pratiques et jeux de données réels |
+## Livres
 
-### Livres (versions en ligne)
+1. [An Introduction to Statistical Learning (Python) — G. James et al.](https://www.statlearning.com)
+2. [Deep Learning — I. Goodfellow, Y. Bengio, A. Courville](https://www.deeplearningbook.org)
+3. [Dive into Deep Learning — A. Zhang et al.](https://d2l.ai)
+4. [Neural Networks and Deep Learning — M. Nielsen](http://neuralnetworksanddeeplearning.com)
+5. [Probabilistic Machine Learning — K. Murphy](https://probml.github.io/pml-book/)
+6. [Pattern Recognition and Machine Learning — C. Bishop](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/)
 
-- G. James et al., *An Introduction to Statistical Learning (Python)* : <https://www.statlearning.com>
-- I. Goodfellow, Y. Bengio, A. Courville, *Deep Learning* : <https://www.deeplearningbook.org>
-- A. Zhang et al., *Dive into Deep Learning* (code exécutable) : <https://d2l.ai>
-- M. Nielsen, *Neural Networks and Deep Learning* : <http://neuralnetworksanddeeplearning.com>
-- K. Murphy, *Probabilistic Machine Learning* : <https://probml.github.io/pml-book/>
-- C. Bishop, *Pattern Recognition and Machine Learning* : <https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/>
+## Blogs et explications visuelles
 
-### Blogs et explications visuelles
+1. [3Blue1Brown : Neural Networks](https://www.3blue1brown.com/topics/neural-networks)
+2. [StatQuest](https://statquest.org)
+3. [Distill](https://distill.pub)
+4. [Christopher Olah](https://colah.github.io)
+5. [Andrej Karpathy](https://karpathy.github.io)
+6. [Lilian Weng](https://lilianweng.github.io)
+7. [Jay Alammar](https://jalammar.github.io)
+8. [Sebastian Raschka](https://sebastianraschka.com/blog/)
 
-- [3Blue1Brown : Neural Networks](https://www.3blue1brown.com/topics/neural-networks) — intuition géométrique de la rétropropagation.
-- [StatQuest](https://statquest.org) — statistiques et modèles expliqués pas à pas.
-- [Distill](https://distill.pub) — articles interactifs de référence.
-- [Christopher Olah](https://colah.github.io) — réseaux récurrents, rétropropagation, visualisation.
-- [Andrej Karpathy](https://karpathy.github.io) — implémentations minimales et retours d'expérience.
-- [Lilian Weng](https://lilianweng.github.io) — synthèses détaillées de la littérature récente.
-- [Jay Alammar](https://jalammar.github.io) — explications illustrées (attention, transformers).
-- [Sebastian Raschka](https://sebastianraschka.com/blog/) — apprentissage automatique et grands modèles de langage.
+## Documentation de référence
 
-### Documentation de référence
-
-[scikit-learn](https://scikit-learn.org/stable/user_guide.html) ·
-[NumPy](https://numpy.org/doc/stable/) ·
-[Pandas](https://pandas.pydata.org/docs/user_guide/) ·
-[Keras](https://keras.io/guides/) ·
-[PyTorch](https://pytorch.org/tutorials/)
+1. [scikit-learn](https://scikit-learn.org/stable/user_guide.html)
+2. [NumPy](https://numpy.org/doc/stable/)
+3. [Pandas](https://pandas.pydata.org/docs/user_guide/)
+4. [Keras](https://keras.io/guides/)
+5. [PyTorch](https://pytorch.org/tutorials/)
 
 ## Sources et attribution
 
-Les notebooks de TD s'appuient sur les séries vidéo de MachineLearnia :
-[Python spécial Machine Learning](https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq)
-et [Deep Learning](https://github.com/MachineLearnia/Deep-Learning-Youtube).
-Les diapositives, schémas, notes et exercices ajoutent une progression
-pédagogique et ne remplacent pas les ressources originales.
+1. [Python spécial Machine Learning — MachineLearnia](https://www.youtube.com/playlist?list=PLO_fdPEVlfKqMDNmCFzQISI2H_nJcEDJq)
+2. [Deep Learning — MachineLearnia](https://github.com/MachineLearnia/Deep-Learning-Youtube)
