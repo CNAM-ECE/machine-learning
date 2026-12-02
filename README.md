@@ -1,4 +1,4 @@
-# Apprentissage automatique et Deep Learning
+# Approfondir les fondamentaux de l'apprentissage automatique
 
 Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
