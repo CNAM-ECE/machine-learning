@@ -1,57 +1,30 @@
 % Cours magistral : Python pour l'analyse de donnees et le machine learning
 % Source Beamer autonome; compilation conseillee avec latexmk -pdf.
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,11pt,t]{beamer}
 
-\usetheme{Madrid}
-\usecolortheme{default}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{booktabs}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning}
-\usepackage{xcolor}
 \usepackage{hyperref}
+\usetheme{CNAM}
 
-\definecolor{courseblue}{RGB}{18,75,119}
-\definecolor{coursecyan}{RGB}{33,133,190}
-\definecolor{coursegold}{RGB}{225,166,35}
-\definecolor{coursegreen}{RGB}{101,153,95}
-\setbeamercolor{structure}{fg=courseblue}
-\setbeamercolor{frametitle}{fg=courseblue,bg=white}
-\setbeamercolor{title}{fg=courseblue}
-\setbeamercolor{block title}{fg=white,bg=courseblue}
-\setbeamercolor{block body}{fg=black,bg=blue!4}
-\setbeamercolor{block title example}{fg=white,bg=coursegreen}
-\setbeamercolor{block body example}{fg=black,bg=green!5}
-\setbeamercolor{alertblock title}{fg=white,bg=coursegold!85!black}
-\setbeamercolor{alertblock body}{fg=black,bg=yellow!8}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
-\setbeamertemplate{itemize item}{\color{coursecyan}$\blacktriangleright$}
-
-\newcommand{\keyidea}[1]{%
-  \begin{block}{Idée à retenir}#1\end{block}}
+% Pedagogical boxes, aligned with the course template.
+\newcommand{\keyidea}[1]{\keymessage{#1}}
 \newcommand{\workedexample}[1]{%
   \begin{exampleblock}{Exemple raisonné}#1\end{exampleblock}}
-\newcommand{\question}[1]{%
-  \begin{alertblock}{Question de vérification}#1\end{alertblock}}
+\newcommand{\question}[1]{\par\smallskip\hl{\textbf{Question :}} #1\par}
 
-\title[Python et apprentissage automatique]{Python pour l'analyse de données\\
-et l'apprentissage automatique}
+\banner{CNAM-ECE \textperiodcentered{} Python et apprentissage automatique}
+\title{Python pour l'analyse de données\\et l'apprentissage automatique}
 \subtitle{Cours magistral : 12 séances}
-\author{Support pédagogique à adapter par l'équipe enseignante}
+\author{Équipe enseignante}
 \institute{CNAM-ECE}
 \date{}
 
 \begin{document}
 
-\begin{frame}
+\begin{frame}[plain]
   \titlepage
-  \vspace{-0.5cm}
-  \begin{center}
-    \small Du code aux données, puis des données aux décisions évaluées.
-  \end{center}
 \end{frame}
 
 \begin{frame}{Acquis d'apprentissage visés}

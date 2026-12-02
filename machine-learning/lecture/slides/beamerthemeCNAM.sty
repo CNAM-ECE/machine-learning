@@ -1,0 +1,112 @@
+% beamerthemeCNAM.sty -- academic theme shared by the CNAM-ECE courses.
+% Layout follows the course presentation template: navy banner, gradient
+% title band, bold frame titles over a thin grey rule, red highlights,
+% grey key-message bands, references bottom-left, page number bottom-right.
+% A copy lives next to each course's slides so every deck compiles on its own.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeCNAM}[2026/12/02 CNAM-ECE academic beamer theme]
+
+\mode<presentation>
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\RequirePackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ---------------------------------------------------------------- palette
+\definecolor{cnamNavy}{HTML}{0B2E59}
+\definecolor{cnamBlue}{HTML}{1565C0}
+\definecolor{cnamSky}{HTML}{4285F4}
+\definecolor{cnamRed}{HTML}{CC0000}
+\definecolor{cnamGreen}{HTML}{3E8E41}
+\definecolor{cnamGold}{HTML}{E0A100}
+\definecolor{cnamInk}{HTML}{212121}
+\definecolor{cnamGrey}{HTML}{595959}
+\definecolor{cnamRule}{HTML}{9E9E9E}
+\definecolor{cnamBand}{HTML}{EEEEEE}
+
+\setbeamercolor{normal text}{fg=cnamInk,bg=white}
+\setbeamercolor{structure}{fg=cnamInk}
+\setbeamercolor{alerted text}{fg=cnamRed}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{block title}{fg=cnamNavy,bg=cnamBand}
+\setbeamercolor{block body}{fg=cnamInk,bg=cnamBand!55}
+\setbeamercolor{block title example}{fg=white,bg=cnamSky}
+\setbeamercolor{block body example}{fg=cnamInk,bg=cnamSky!7}
+\setbeamercolor{block title alerted}{fg=white,bg=cnamRed}
+\setbeamercolor{block body alerted}{fg=cnamInk,bg=cnamRed!5}
+
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate items}[default]
+\setbeamersize{text margin left=0.6cm,text margin right=0.6cm}
+
+% ------------------------------------------------------ user-facing hooks
+\def\insertbanner{}
+\newcommand{\banner}[1]{\def\insertbanner{#1}}
+\newcommand{\hl}[1]{\textcolor{cnamRed}{#1}}
+\newcommand{\keymessage}[1]{%
+  \par\vspace{0.15cm}\noindent
+  \makebox[\linewidth][c]{\colorbox{cnamBand}{%
+    \parbox{\dimexpr\paperwidth-2\fboxsep\relax}{\centering
+      \vspace{0.18cm}\bfseries #1\par\vspace{0.18cm}}}}%
+  \par\vspace{0.15cm}}
+\newcommand{\slideref}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west,font=\tiny,text=cnamGrey,text width=0.82\paperwidth,
+      align=left,inner sep=0pt] at ([xshift=0.45cm,yshift=0.22cm]current page.south west) {#1};
+  \end{tikzpicture}}
+
+% ------------------------------------------------------------- frame title
+\defbeamertemplate*{frametitle}{cnam}{%
+  \vskip0.25cm
+  \begin{minipage}{\textwidth}
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle
+     \ {\mdseries\color{cnamGrey}\insertframesubtitle}}\par
+    \vskip-1pt{\color{cnamRule}\rule{0.84\paperwidth}{0.5pt}}
+  \end{minipage}\vskip0.1cm}
+
+% ---------------------------------------------------------------- footline
+\defbeamertemplate*{footline}{cnam}{%
+  \leavevmode\hfill{\fontsize{7}{8}\selectfont\color{cnamGrey}\insertframenumber}%
+  \hspace*{0.45cm}\vskip0.22cm}
+
+% -------------------------------------------------------------- title page
+\defbeamertemplate*{title page}{cnam}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \ifx\insertbanner\@empty\else
+      \fill[cnamNavy] ([xshift=1.3cm,yshift=-0.22cm]current page.north west)
+        rectangle ([xshift=-1.3cm,yshift=-0.95cm]current page.north east);
+      \node[text=white,font=\large\bfseries] at ([yshift=-0.585cm]current page.north) {\insertbanner};
+    \fi
+    \node at ([yshift=-2.05cm]current page.north) {\inserttitlegraphic};
+    \shade[inner color=cnamBlue!85!white,outer color=cnamNavy]
+      ([yshift=-3.25cm]current page.north west) rectangle ([yshift=-5.85cm]current page.north east);
+    \shade[top color=cnamNavy!45,bottom color=white]
+      ([yshift=-5.85cm]current page.north west) rectangle ([yshift=-6.35cm]current page.north east);
+    \node[text=white,font=\LARGE\bfseries,align=center,text width=0.9\paperwidth]
+      at ([yshift=-4.55cm]current page.north) {\inserttitle
+        \ifx\insertsubtitle\@empty\else\\[0.12cm]{\large\mdseries\insertsubtitle}\fi};
+    \node[anchor=north west,align=left,text width=0.72\paperwidth,font=\normalsize]
+      at ([xshift=0.95cm,yshift=-6.55cm]current page.north west)
+      {\insertauthor\\[0.12cm]{\footnotesize\insertinstitute}%
+       \ifx\insertdate\@empty\else\\[0.05cm]{\footnotesize\color{cnamGrey}\insertdate}\fi};
+  \end{tikzpicture}}
+
+% --------------------------------------------------- section divider frame
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[cnamBand] ([yshift=-3.1cm]current page.north west) rectangle ([yshift=-5.9cm]current page.north east);
+      \fill[cnamNavy] ([yshift=-3.1cm]current page.north west) rectangle ([xshift=0.35cm,yshift=-5.9cm]current page.north west);
+      \node[anchor=west,font=\Large\bfseries,text=cnamInk,text width=0.85\paperwidth]
+        at ([xshift=1.0cm,yshift=-4.5cm]current page.north west) {\insertsectionhead};
+    \end{tikzpicture}
+  \end{frame}}
+
+\mode<all>
