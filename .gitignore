@@ -1,0 +1,16 @@
+# LaTeX build outputs
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+**/lecture/slides/*.pdf
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
