@@ -366,7 +366,7 @@ def add_cover(prs):
              0.82, 1.48, 10.9, 2.15, 32, WHITE, True)
     add_text(slide, "12 séances (activités guidées et prise de notes intégrée)",
              0.87, 4.12, 10.6, 0.5, 17, WHITE)
-    add_text(slide, "Support pédagogique à adapter par l'équipe enseignante",
+    add_text(slide, "Huyen-Trang Le, encadrants : Aakash SONI et Samia SAAD-BOUZEFRANE",
              0.87, 6.55, 10.8, 0.36, 12, RGBColor(246, 217, 223))
     add_fade_transition(slide)
     add_notes(slide, "Présenter le déroulé CM–pause–TD et rappeler que les notebooks s'appuient sur la série vidéo MachineLearnia. Les modalités institutionnelles doivent être complétées avant diffusion.")
@@ -416,7 +416,7 @@ def configure_presentation():
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
-    prs.core_properties.author = "CNAM-ECE (support pédagogique)"
+    prs.core_properties.author = "Huyen-Trang Le (encadrants : Aakash SONI et Samia SAAD-BOUZEFRANE)"
     return prs
 
 
