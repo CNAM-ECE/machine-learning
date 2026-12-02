@@ -9,8 +9,9 @@ Supports de cours universitaires en deux parcours successifs. Chaque parcours co
 ```text
 ├── machine-learning/   # 12 séances : Python, NumPy, Pandas, visualisation, scikit-learn
 │   ├── lecture/  td/  notes/
-└── deep-learning/      # 6 séances : neurone, rétropropagation, réseaux profonds, Keras
-    ├── lecture/  td/  notes/
+├── deep-learning/      # 6 séances : neurone, rétropropagation, réseaux profonds, Keras
+│   ├── lecture/  td/  notes/
+└── seminaires/         # notes de séminaires de recherche (e.g., AI-powered AI)
 ```
 
 | N° | Parcours | Thèmes principaux | Accès |
@@ -19,6 +20,8 @@ Supports de cours universitaires en deux parcours successifs. Chaque parcours co
 | 2 | **Deep Learning** | Neurone artificiel, descente de gradient, rétropropagation, réseaux profonds, Keras | [DL course](deep-learning/README.md) |
 
 Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier.
+
+Le dossier [`seminaires/`](seminaires/README.md) rassemble les notes de séminaires de recherche, complémentaires aux deux parcours.
 
 ## Démarrage rapide
 
