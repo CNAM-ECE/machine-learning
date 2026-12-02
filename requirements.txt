@@ -1,0 +1,15 @@
+# Environment for running every TD notebook.
+jupyterlab
+ipykernel
+numpy
+scipy
+pandas
+xlrd
+openpyxl
+matplotlib
+seaborn
+plotly
+scikit-learn
+tqdm
+h5py
+tensorflow
