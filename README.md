@@ -1,4 +1,4 @@
-# Approfondir les fondamentaux de l'intelligence artificielle
+# Fondamentaux de l'intelligence artificielle
 
 Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
