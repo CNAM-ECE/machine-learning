@@ -1,4 +1,4 @@
-# Apprentissage automatique et Deep Learning (CNAM-ECE)
+# Apprentissage automatique et Deep Learning
 
 Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
@@ -15,10 +15,10 @@ Supports de cours universitaires en deux parcours successifs. Chaque parcours co
     ├── lecture/  td/  notes/
 ```
 
-| Parcours | Volume | Contenu | Point d'entrée |
+| Parcours | Contenu | Point d'entrée |
 |---|---|---|---|
-| Python et apprentissage automatique | 12 × 3 h | Python, NumPy, Pandas, Matplotlib, apprentissage supervisé et non supervisé, validation | [machine-learning/README.md](machine-learning/README.md) |
-| Deep Learning | 6 × 3 h | Neurone artificiel, descente de gradient, rétropropagation, réseaux profonds, Keras | [deep-learning/README.md](deep-learning/README.md) |
+| Python et apprentissage automatique | Python, NumPy, Pandas, Matplotlib, apprentissage supervisé et non supervisé, validation | [machine-learning/README.md](machine-learning/README.md) |
+| Deep Learning | Neurone artificiel, descente de gradient, rétropropagation, réseaux profonds, Keras | [deep-learning/README.md](deep-learning/README.md) |
 
 Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier.
 
@@ -34,37 +34,6 @@ Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier
   ```
 
 - Ouvrir les schémas `.drawio` dans [diagrams.net](https://app.diagrams.net).
-
-## Cours en ligne
-
-1. [Machine Learning Specialization — A. Ng](https://www.coursera.org/specializations/machine-learning-introduction)
-2. [Deep Learning Specialization — DeepLearning.AI](https://www.coursera.org/specializations/deep-learning)
-3. [FIDLE — CNRS / MIAI](https://fidle.cnrs.fr)
-4. [Practical Deep Learning for Coders — fast.ai](https://course.fast.ai)
-5. [CS229 Machine Learning — Stanford](https://cs229.stanford.edu)
-6. [CS231n Deep Learning for Computer Vision — Stanford](https://cs231n.stanford.edu)
-7. [MIT 6.S191 Introduction to Deep Learning](http://introtodeeplearning.com)
-8. [Kaggle Learn](https://www.kaggle.com/learn)
-
-## Livres
-
-1. [An Introduction to Statistical Learning (Python) — G. James et al.](https://www.statlearning.com)
-2. [Deep Learning — I. Goodfellow, Y. Bengio, A. Courville](https://www.deeplearningbook.org)
-3. [Dive into Deep Learning — A. Zhang et al.](https://d2l.ai)
-4. [Neural Networks and Deep Learning — M. Nielsen](http://neuralnetworksanddeeplearning.com)
-5. [Probabilistic Machine Learning — K. Murphy](https://probml.github.io/pml-book/)
-6. [Pattern Recognition and Machine Learning — C. Bishop](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/)
-
-## Blogs et explications visuelles
-
-1. [3Blue1Brown : Neural Networks](https://www.3blue1brown.com/topics/neural-networks)
-2. [StatQuest](https://statquest.org)
-3. [Distill](https://distill.pub)
-4. [Christopher Olah](https://colah.github.io)
-5. [Andrej Karpathy](https://karpathy.github.io)
-6. [Lilian Weng](https://lilianweng.github.io)
-7. [Jay Alammar](https://jalammar.github.io)
-8. [Sebastian Raschka](https://sebastianraschka.com/blog/)
 
 ## Documentation de référence
 
