@@ -28,16 +28,16 @@ TD_SLUGS = [
     "validation-pretraitement",
     "apprentissage-non-supervise",
 ]
-BLUE = RGBColor(18, 75, 119)
-CYAN = RGBColor(33, 133, 190)
-GOLD = RGBColor(225, 166, 35)
-GREEN = RGBColor(101, 153, 95)
-INK = RGBColor(39, 55, 69)
-MUTED = RGBColor(91, 108, 121)
-PALE = RGBColor(243, 247, 250)
+BLUE = RGBColor(193, 0, 42)  # CNAM red
+CYAN = RGBColor(64, 90, 104)  # CNAM slate
+GOLD = RGBColor(130, 80, 223)  # question purple
+GREEN = RGBColor(31, 136, 61)
+INK = RGBColor(26, 26, 26)
+MUTED = RGBColor(95, 107, 115)
+PALE = RGBColor(245, 247, 247)
 WHITE = RGBColor(255, 255, 255)
-LIGHT_BLUE = RGBColor(234, 243, 250)
-LIGHT_GOLD = RGBColor(255, 247, 226)
+LIGHT_BLUE = RGBColor(246, 217, 223)  # red tint
+LIGHT_GOLD = RGBColor(217, 222, 225)  # slate tint
 
 
 SESSIONS = [
@@ -99,7 +99,7 @@ SESSIONS = [
         ],
         "deliverable": "Un petit modèle objet documenté et un exemple d'utilisation.",
         "diagram": ["Objet", "Attributs", "Actions"],
-        "notes": "Partir d'un objet familier (par exemple un stylo). Faire distinguer attributs descriptifs et opérations qui modifient l'état.",
+        "notes": "Partir d'un objet familier (e.g., un stylo). Faire distinguer attributs descriptifs et opérations qui modifient l'état.",
     },
     {
         "title": "NumPy : tableaux et sélection",
@@ -251,7 +251,7 @@ def add_text(slide, text, x, y, w, h, size=18, color=INK, bold=False, align=None
     frame.margin_bottom = Inches(0.03)
     para = frame.paragraphs[0]
     para.text = text
-    para.font.name = "Aptos"
+    para.font.name = "Lato"
     para.font.size = Pt(size)
     para.font.bold = bold
     para.font.color.rgb = color
@@ -260,7 +260,7 @@ def add_text(slide, text, x, y, w, h, size=18, color=INK, bold=False, align=None
     return box
 
 
-def add_card(slide, x, y, w, h, fill=PALE, line=RGBColor(215, 225, 232)):
+def add_card(slide, x, y, w, h, fill=PALE, line=RGBColor(140, 156, 164)):
     shape = slide.shapes.add_shape(
         MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
     )
@@ -303,7 +303,7 @@ def add_base(prs, section, title, page):
         MSO_SHAPE.RECTANGLE, Inches(0.62), Inches(7.10), Inches(12.05), Inches(0.01)
     )
     footer.fill.solid()
-    footer.fill.fore_color.rgb = RGBColor(220, 228, 234)
+    footer.fill.fore_color.rgb = RGBColor(217, 222, 225)
     footer.line.fill.background()
     add_text(slide, "PYTHON & MACHINE LEARNING (SUPPORT DE TD)", 0.66, 7.17, 7.0, 0.18, 8, MUTED)
     add_text(slide, f"{page:02d}", 11.9, 7.14, 0.65, 0.22, 9, MUTED, align=PP_ALIGN.RIGHT)
@@ -312,7 +312,7 @@ def add_base(prs, section, title, page):
 
 
 def add_note_area(slide, prompt):
-    add_card(slide, 0.68, 6.04, 11.96, 0.83, fill=LIGHT_GOLD, line=RGBColor(237, 215, 164))
+    add_card(slide, 0.68, 6.04, 11.96, 0.83, fill=LIGHT_GOLD, line=RGBColor(140, 156, 164))
     add_text(slide, "À NOTER", 0.85, 6.14, 1.0, 0.2, 9, GOLD, True)
     add_text(slide, prompt, 1.8, 6.12, 10.5, 0.27, 11, INK)
     add_text(slide, "________________________________________________________________________________________",
@@ -329,7 +329,7 @@ def add_bullets(slide, bullets, x=0.88, y=1.64, w=6.0, h=3.95, size=18):
         para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
         para.text = f"({i + 1}) {item}"
         para.level = 0
-        para.font.name = "Aptos"
+        para.font.name = "Lato"
         para.font.size = Pt(size)
         para.font.color.rgb = INK
         para.space_after = Pt(13)
@@ -361,13 +361,13 @@ def add_cover(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
     slide.background.fill.fore_color.rgb = BLUE
-    add_text(slide, "TRAVAUX DIRIGÉS", 0.82, 0.75, 6.0, 0.4, 14, RGBColor(184, 224, 242), True)
+    add_text(slide, "TRAVAUX DIRIGÉS", 0.82, 0.75, 6.0, 0.4, 14, RGBColor(246, 217, 223), True)
     add_text(slide, "Fondamentaux de\nl'apprentissage\nautomatique",
              0.82, 1.48, 10.9, 2.15, 32, WHITE, True)
     add_text(slide, "12 séances (activités guidées et prise de notes intégrée)",
              0.87, 4.12, 10.6, 0.5, 17, WHITE)
     add_text(slide, "Support pédagogique à adapter par l'équipe enseignante",
-             0.87, 6.55, 10.8, 0.36, 12, RGBColor(220, 235, 244))
+             0.87, 6.55, 10.8, 0.36, 12, RGBColor(246, 217, 223))
     add_fade_transition(slide)
     add_notes(slide, "Présenter le déroulé CM–pause–TD et rappeler que les notebooks s'appuient sur la série vidéo MachineLearnia. Les modalités institutionnelles doivent être complétées avant diffusion.")
 
@@ -396,7 +396,7 @@ def add_activity(prs, index, session, page):
     slide = add_base(prs, f"Séance {index:02d} : Activité guidée", "Consigne, étapes et production", page)
     add_text(slide, "À FAIRE EN BINÔME OU EN PETIT GROUPE", 0.88, 1.53, 7.0, 0.28, 10, CYAN, True)
     add_bullets(slide, session["activity"], x=0.9, y=1.94, w=7.1, h=3.72, size=17)
-    add_card(slide, 8.35, 1.82, 4.15, 2.95, fill=LIGHT_BLUE, line=RGBColor(193, 218, 234))
+    add_card(slide, 8.35, 1.82, 4.15, 2.95, fill=LIGHT_BLUE, line=RGBColor(193, 0, 42))
     add_text(slide, "PRODUCTION ATTENDUE", 8.63, 2.10, 3.5, 0.27, 10, CYAN, True)
     add_text(slide, session["deliverable"], 8.63, 2.55, 3.53, 1.35, 18, BLUE, True)
     add_text(slide, "Vérifier (résultat, justification, limite)", 8.63, 4.2, 3.5, 0.38, 11, MUTED)
