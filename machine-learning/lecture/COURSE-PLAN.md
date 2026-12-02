@@ -15,26 +15,17 @@
 
 ## Description
 
-Le cours conduit l'étudiant de la programmation Python à une première démarche
-complète d'analyse et de modélisation de données. Les CM présentent les concepts,
-les hypothèses et les limites des méthodes. Les TD proposent une mise en pratique
-guidée à partir des notebooks de la série vidéo *Python spécial Machine
-Learning* (MachineLearnia), complétés par des questions d'interprétation, de
-validation et de reproductibilité.
+Le cours conduit l'étudiant de la programmation Python à une première démarche complète d'analyse et de modélisation de données. Les CM présentent les concepts, les hypothèses et les limites des méthodes. Les TD proposent une mise en pratique guidée à partir des notebooks de la série vidéo *Python spécial Machine Learning* (MachineLearnia), complétés par des questions d'interprétation, de validation et de reproductibilité.
 
 ## Acquis d'apprentissage visés
 
 À l'issue du cours, l'étudiant sera capable de :
 
-1. écrire et tester des fonctions Python en mobilisant les structures de contrôle,
-   les collections, les modules et les objets;
-2. manipuler des tableaux NumPy et des tables Pandas pour inspecter, transformer
-   et résumer un jeu de données;
+1. écrire et tester des fonctions Python en mobilisant les structures de contrôle, les collections, les modules et les objets;
+2. manipuler des tableaux NumPy et des tables Pandas pour inspecter, transformer et résumer un jeu de données;
 3. choisir une visualisation adaptée et justifier l'interprétation qu'il en tire;
-4. construire une chaîne de prétraitement et entraîner un modèle supervisé ou
-   non supervisé avec scikit-learn;
-5. évaluer une méthode à l'aide d'une validation adaptée, repérer les risques de
-   fuite de données et communiquer les limites d'une analyse reproductible.
+4. construire une chaîne de prétraitement et entraîner un modèle supervisé ou non supervisé avec scikit-learn;
+5. évaluer une méthode à l'aide d'une validation adaptée, repérer les risques de fuite de données et communiquer les limites d'une analyse reproductible.
 
 ## Progression pédagogique
 
@@ -56,18 +47,12 @@ validation et de reproductibilité.
 ## Méthodes pédagogiques
 
 - **CM :** exposés courts, exemples calculés, schémas et questions de vérification.
-- **TD :** résolution guidée, exécution et adaptation de notebooks, interprétation
-  des résultats, discussion des hypothèses et des erreurs possibles.
-- **Travail personnel :** reprise des cellules non terminées et préparation
-  d'une courte synthèse à partir des résultats du TD.
+- **TD :** résolution guidée, exécution et adaptation de notebooks, interprétation des résultats, discussion des hypothèses et des erreurs possibles.
+- **Travail personnel :** reprise des cellules non terminées et préparation d'une courte synthèse à partir des résultats du TD.
 
 ## Évaluation
 
-Les modalités, pondérations, règles de seconde session et critères de notation
-ne sont pas fixés dans ce dépôt. Ils doivent être définis conformément à la
-maquette et aux règles de l'établissement. Une grille de critères recommandée
-peut couvrir la correction du code, la justification des choix, l'interprétation
-des résultats, la qualité de l'évaluation et la reproductibilité.
+Les modalités, pondérations, règles de seconde session et critères de notation ne sont pas fixés dans ce dépôt. Ils doivent être définis conformément à la maquette et aux règles de l'établissement. Une grille de critères recommandée peut couvrir la correction du code, la justification des choix, l'interprétation des résultats, la qualité de l'évaluation et la reproductibilité.
 
 ## Références et ressources
 
@@ -77,7 +62,4 @@ des résultats, la qualité de l'évaluation et la reproductibilité.
 - [Guide utilisateur Pandas](https://pandas.pydata.org/docs/user_guide/)
 - [Guide utilisateur scikit-learn](https://scikit-learn.org/stable/user_guide.html)
 
-Les supports de TD de ce dépôt s'appuient sur les notebooks de la série vidéo
-citée ci-dessus. Les diapositives et consignes de cours ajoutent une progression
-pédagogique et des activités d'interprétation; elles ne remplacent pas les
-ressources originales.
+Les supports de TD de ce dépôt s'appuient sur les notebooks de la série vidéo citée ci-dessus. Les diapositives et consignes de cours ajoutent une progression pédagogique et des activités d'interprétation; elles ne remplacent pas les ressources originales.

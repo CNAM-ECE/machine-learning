@@ -1,11 +1,9 @@
-# Fondamentaux de l'apprentissage automatique
+# Approfondir les fondamentaux de l'intelligence artificielle
 
 Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
-- **`lecture/`** : fiche pédagogique, diapositives Beamer (thème commun
-  `beamerthemeCNAM.sty`) et schémas draw.io éditables;
-- **`td/`** : un dossier par séance (notebook de TD, notebooks sources et
-  données);
+- **`lecture/`** : fiche pédagogique, diapositives Beamer (thème commun `beamerthemeCNAM.sty`) et schémas draw.io éditables;
+- **`td/`** : un dossier par séance (notebook de TD et données);
 - **`notes/`** : notes théoriques détaillées.
 
 ```text
@@ -17,15 +15,14 @@ Supports de cours universitaires en deux parcours successifs. Chaque parcours co
 
 | N° | Parcours | Thèmes principaux | Accès |
 |:--:|:--|:--|:--:|
-| 1 | **Fondamentaux de l'apprentissage automatique** | Python · NumPy · Pandas · Matplotlib · apprentissage supervisé et non supervisé · validation | [Ouvrir →](machine-learning/README.md) |
-| 2 | **Deep Learning** | Neurone artificiel · descente de gradient · rétropropagation · réseaux profonds · Keras | [Ouvrir →](deep-learning/README.md) |
+| 1 | **Fondamentaux de l'apprentissage automatique** | Python, NumPy, Pandas, Matplotlib, apprentissage supervisé et non supervisé, validation | [ML course](machine-learning/README.md) |
+| 2 | **Deep Learning** | Neurone artificiel, descente de gradient, rétropropagation, réseaux profonds, Keras | [DL course](deep-learning/README.md) |
 
 Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier.
 
 ## Démarrage rapide
 
-- Ouvrir un notebook `TDnn-code.ipynb` et cliquer sur le badge
-  *Open in Colab*, ou l'exécuter localement avec Jupyter.
+- Ouvrir un notebook `TDnn-code.ipynb` et cliquer sur le badge *Open in Colab*, ou l'exécuter localement avec Jupyter.
 - Compiler les diapositives d'un parcours :
 
   ```bash
@@ -34,6 +31,19 @@ Le second parcours suppose acquis NumPy et la démarche d'évaluation du premier
   ```
 
 - Ouvrir les schémas `.drawio` dans [diagrams.net](https://app.diagrams.net).
+
+## Environnement Python
+
+Python 3.12 est recommandé (compatible avec TensorFlow). Depuis la racine du dépôt :
+
+```bash
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m ipykernel install --user --name cnam-ml --display-name "Python (CNAM ML)"
+.venv\Scripts\jupyter lab
+```
+
+Sous macOS ou Linux, remplacer `py -3.12` par `python3.12` et `.venv\Scripts\` par `.venv/bin/`. Dans Jupyter ou VS Code, choisir le noyau **Python (CNAM ML)**.
 
 ## Documentation de référence
 

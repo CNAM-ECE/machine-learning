@@ -1,9 +1,6 @@
 # Travaux dirigés
 
-Chaque TD se trouve dans son propre dossier. Chaque dossier contient les
-notebooks sources, un notebook Jupyter de code assemblé à partir de ces sources,
-une présentation PowerPoint et, lorsque nécessaire, les données locales dans
-`dataset/`.
+Chaque TD se trouve dans son propre dossier. Chaque dossier contient le notebook du TD, une présentation PowerPoint et, lorsque nécessaire, les données locales dans `dataset/`.
 
 | Séance | Présentation | Code (notebook Jupyter) |
 |---|---|---|
@@ -20,12 +17,6 @@ une présentation PowerPoint et, lorsque nécessaire, les données locales dans
 | TD11 (Validation et prétraitement) | [TD11-slides.pptx](td11-validation-pretraitement/TD11-slides.pptx) | [TD11-code.ipynb](td11-validation-pretraitement/TD11-code.ipynb) |
 | TD12 (Apprentissage non supervisé) | [TD12-slides.pptx](td12-apprentissage-non-supervise/TD12-slides.pptx) | [TD12-code.ipynb](td12-apprentissage-non-supervise/TD12-code.ipynb) |
 
-Les présentations contiennent les consignes, des schémas et des notes pour la
-prise de notes. Les notebooks rassemblent le code et les exercices des supports
-vidéo correspondants; les sorties enregistrées ont été retirées afin que les
-étudiants puissent exécuter les cellules eux-mêmes.
+Les présentations contiennent les consignes, des schémas et des notes pour la prise de notes. Les notebooks rassemblent le code et les exercices des supports vidéo correspondants; les sorties enregistrées ont été retirées afin que les étudiants puissent exécuter les cellules eux-mêmes.
 
-Pour ouvrir un notebook dans Google Colab, le sélectionner depuis le tableau
-ci-dessus, puis choisir **Open in Colab** ou le téléverser depuis Google Drive.
-Les fichiers de données et la reconstruction des supports sont expliqués dans
-le [guide de démarrage](HOW-TO.md).
+Pour ouvrir un notebook dans Google Colab, le sélectionner depuis le tableau ci-dessus, puis choisir **Open in Colab** ou le téléverser depuis Google Drive. Les fichiers de données et la reconstruction des supports sont expliqués dans le [guide de démarrage](HOW-TO.md).

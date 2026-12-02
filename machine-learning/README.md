@@ -18,8 +18,7 @@ Support de cours universitaire (cours magistral, travaux dirigés et notes) : un
     └── tdNN-*/dataset/              # Jeux de données placés près de leur TD
 ```
 
-Les jeux de données locaux sont placés dans un dossier `dataset/` à
-l'intérieur de la séance qui les utilise. Aucun dossier partagé n'est requis :
+Les jeux de données locaux sont placés dans un dossier `dataset/` à l'intérieur de la séance qui les utilise. Aucun dossier partagé n'est requis :
 
 - `td/td06-calcul-statistiques/dataset/bacteria.png`
 - `td/td08-pandas-exploration/dataset/titanic3.xls`
@@ -29,7 +28,9 @@ l'intérieur de la séance qui les utilise. Aucun dossier partagé n'est requis 
 - `td/td11-validation-pretraitement/dataset/dataset.xlsx`
 
 ## Parcours étudiant
-Chaque dossier de séance contient le notebook de code et les diapositives du TD, ainsi que les notebooks sources associés à cette séance.
+
+Chaque dossier de séance contient le notebook du TD (code, exercices et solutions) et ses diapositives.
+
 | Séance | Cours magistral (CM) | Activité de TD | Présentation PowerPoint | Code du TD |
 |---|---|---|---|---|
 | 1 | Environnement Python, variables, types et fonctions | Tracer un programme et tester des fonctions | [TD01](td/td01-variables-fonctions/TD01-slides.pptx) | [TD01](td/td01-variables-fonctions/TD01-code.ipynb) |
@@ -45,10 +46,7 @@ Chaque dossier de séance contient le notebook de code et les diapositives du TD
 | 11 | Prétraitement, validation et sélection de variables | Construire une évaluation sans fuite de données | [TD11](td/td11-validation-pretraitement/TD11-slides.pptx) | [TD11](td/td11-validation-pretraitement/TD11-code.ipynb) |
 | 12 | Apprentissage non supervisé, ensembles et synthèse | Comparer des approches et présenter une analyse reproductible | [TD12](td/td12-apprentissage-non-supervise/TD12-slides.pptx) | [TD12](td/td12-apprentissage-non-supervise/TD12-code.ipynb) |
 
-Les notebooks de préparation corrigée et les extensions sont disponibles ici :
-[prétraitement corrigé](td/td11-validation-pretraitement/28%20-%20Pr%C3%A9traitement%20de%20donn%C3%A9es%20%28Corrig%C3%A9%29.ipynb),
-[pipelines composites](td/td12-apprentissage-non-supervise/Bonus%20-%20Pipelines%20Composites.ipynb) et
-[imputation scikit-learn](td/td12-apprentissage-non-supervise/Bonus%20-%20Sklearn%20Imputers.ipynb).
+Le corrigé du prétraitement est intégré au notebook [TD11](td/td11-validation-pretraitement/TD11-code.ipynb) et les extensions (e.g., pipelines composites, imputation avec scikit-learn) au notebook [TD12](td/td12-apprentissage-non-supervise/TD12-code.ipynb).
 
 ## Organisation d'une séance
 
@@ -62,12 +60,10 @@ Chaque séance est prévue sur **3 heures** : 1 h 30 de CM, 15 minutes de pause 
 | [Diagramme draw.io](lecture/diagrams/python-data-workflow.drawio) | Chaîne de traitement des données, source modifiable |
 | [Index des TD](td/README.md) | Pour chaque séance : présentation PowerPoint et notebook de code |
 | [Présentation PowerPoint complète](td/slides/TD-Python-Machine-Learning.pptx) | Vue d'ensemble des 12 TD, notes du présentateur et transitions |
-| [Générateur des supports TD](td/slides/build_td_deck.py) | Reconstruit les présentations et notebooks individuels |
+| [Générateur des supports TD](td/slides/build_td_deck.py) | Reconstruit les présentations PowerPoint des TD |
 | [Guide de démarrage](td/HOW-TO.md) | Colab, présentation, compilation LaTeX et attribution des icônes |
 
-Les champs institutionnels (diplôme, semestre, ECTS, enseignant et modalités de
-notation) doivent être renseignés et validés par l'équipe pédagogique avant
-diffusion officielle.
+Les champs institutionnels (diplôme, semestre, ECTS, enseignant et modalités de notation) doivent être renseignés et validés par l'équipe pédagogique avant diffusion officielle.
 
 ## References
 

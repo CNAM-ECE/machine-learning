@@ -25,7 +25,7 @@
 
 ## Progression
 
-| Séance | Concepts du CM | Production attendue en TD | Notebook source |
+| Séance | Concepts du CM | Production attendue en TD | Vidéo source |
 |---|---|---|---|
 | 1 | Neurone, sigmoïde, log loss | Fonctions `model` et `log_loss` testées | 01_Premier_neurone |
 | 2 | Gradients, descente, vectorisation | Neurone entraîné, frontière de décision, vérification du gradient | 01_Premier_neurone |
@@ -36,10 +36,7 @@
 
 ## Évaluation
 
-Les modalités et pondérations doivent être fixées conformément aux règles de
-l'établissement. Critères recommandés : exactitude des dérivations, correction
-du code, contrôle des dimensions, interprétation des courbes et justification
-des choix d'hyperparamètres.
+Les modalités et pondérations doivent être fixées conformément aux règles de l'établissement. Critères recommandés : exactitude des dérivations, correction du code, contrôle des dimensions, interprétation des courbes et justification des choix d'hyperparamètres.
 
 ## Références
 
