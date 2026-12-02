@@ -1,4 +1,4 @@
-# Approfondir les fondamentaux de l'apprentissage automatique
+# Fondamentaux de l'apprentissage automatique
 
 Supports de cours universitaires en deux parcours successifs. Chaque parcours contient trois dossiers :
 
