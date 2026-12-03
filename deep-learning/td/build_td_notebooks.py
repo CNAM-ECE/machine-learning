@@ -99,7 +99,11 @@ Sans normalisation, $z = \sum_{j=1}^{4096} w_j x_j + b$ additionne $4\,096$ term
 - **Gradient nul :** $\sigma'(z) = a (1 - a) \approx 0$, les paramètres ne bougent presque plus.
 - **Échelles :** $\dfrac{\partial \mathcal{L}}{\partial w_j} = \dfrac{1}{m} \sum_i (a_i - y_i)\, x^{(i)}_j$ est proportionnel à $x_j$ : une variable 255 fois plus grande impose un pas 255 fois plus petit pour rester stable.
 
-Normalisation min-max : $x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}} = \dfrac{x}{255} \in [0, 1]$, calculée sur l'apprentissage puis appliquée telle quelle au test."""],
+Normalisation min-max : $x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}} = \dfrac{x}{255} \in [0, 1]$, calculée sur l'apprentissage puis appliquée telle quelle au test.""",
+                r"""### `reshape(X_train.shape[0], -1)`
+- `X_train.shape[0]` : $m$ lignes, une par image.
+- `-1` : dimension déduite par NumPy, $64 \times 64 = 4\,096$ colonnes.
+- `/ X_train.max()` : pixels dans $[0, 1]$ ; le test réutilise le max de l'apprentissage."""],
             "# Experience sur la Normalisation": r"""### Expérience sur la normalisation
 Le coût est tracé dans l'espace des paramètres $(w_1, w_2)$. Multiplier la variable $x_2$ par un facteur $k$ multiplie le gradient selon $w_2$ par $k$ : les courbes de niveau s'étirent en ellipses, le gradient n'est plus orienté vers le minimum et la descente zigzague. Avec des variables de même échelle, les courbes sont presque circulaires et la descente va droit au minimum.""",
         },
