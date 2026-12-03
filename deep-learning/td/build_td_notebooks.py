@@ -82,7 +82,7 @@ $w_1 x_1 + w_2 x_2 + b = 0 \iff x_2 = -\dfrac{w_1 x_1 + b}{w_2}$.""",
 $\mathcal{L} = -\frac{1}{m} \sum_i \big[ y_i \log(a_i + \varepsilon) + (1 - y_i) \log(1 - a_i + \varepsilon) \big]$.""",
             "def artificial_neuron": r"""### Courbes d'apprentissage
 On enregistre, toutes les 10 itérations, le coût et l'exactitude sur l'apprentissage **et** sur le test : $\text{acc} = \frac{1}{m} \sum_i \mathbb{1}[\hat{y}_i = y_i]$.""",
-            "X_train_reshape =": [r"""### Des images à la matrice $X$
+            "X_train_reshape =": r"""### Des images à la matrice $X$
 Chaque image est une matrice de $64 \times 64$ pixels (niveaux de gris de 0 à 255). `reshape` la déplie ligne par ligne en un vecteur de $4\,096$ valeurs :
 
 $$\begin{bmatrix} p_{1,1} & p_{1,2} & \cdots & p_{1,64} \\ p_{2,1} & p_{2,2} & \cdots & p_{2,64} \\ \vdots & \vdots & \ddots & \vdots \\ p_{64,1} & p_{64,2} & \cdots & p_{64,64} \end{bmatrix} \;\longrightarrow\; \begin{bmatrix} p_{1,1} & \cdots & p_{1,64} & p_{2,1} & \cdots & p_{64,64} \end{bmatrix}$$
@@ -92,7 +92,7 @@ Les $m$ images empilées forment la matrice $X$, une ligne par image et une colo
 $$\underbrace{\begin{bmatrix} x^{(1)}_1 & x^{(1)}_2 & \cdots & x^{(1)}_{4096} \\ x^{(2)}_1 & x^{(2)}_2 & \cdots & x^{(2)}_{4096} \\ \vdots & \vdots & \ddots & \vdots \\ x^{(m)}_1 & x^{(m)}_2 & \cdots & x^{(m)}_{4096} \end{bmatrix}}_{X \,:\, (m,\ 4096)} \underbrace{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_{4096} \end{bmatrix}}_{W \,:\, (4096,\ 1)} + \; b \;=\; \underbrace{\begin{bmatrix} z^{(1)} \\ z^{(2)} \\ \vdots \\ z^{(m)} \end{bmatrix}}_{Z \,:\, (m,\ 1)}$$
 
 Contrôle : `X_train_reshape.shape` vaut $(m, 4096)$ et `W.shape` vaut $(4096, 1)$.""",
-                r"""### Pourquoi normaliser ?
+            "X_test_reshape =": r"""### Pourquoi normaliser ?
 Sans normalisation, $z = \sum_{j=1}^{4096} w_j x_j + b$ additionne $4\,096$ termes avec $x_j \in [0, 255]$ et $w_j \sim \mathcal{N}(0, 1)$ : $|z|$ atteint plusieurs milliers.
 
 - **Saturation :** $\sigma(z)$ vaut exactement 0 ou 1 en virgule flottante, donc $\log(a)$ ou $\log(1 - a)$ diverge et le coût devient `inf` ou `nan` (d'où le $\varepsilon$ de la log loss).
@@ -100,10 +100,6 @@ Sans normalisation, $z = \sum_{j=1}^{4096} w_j x_j + b$ additionne $4\,096$ term
 - **Échelles :** $\dfrac{\partial \mathcal{L}}{\partial w_j} = \dfrac{1}{m} \sum_i (a_i - y_i)\, x^{(i)}_j$ est proportionnel à $x_j$ : une variable 255 fois plus grande impose un pas 255 fois plus petit pour rester stable.
 
 Normalisation min-max : $x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}} = \dfrac{x}{255} \in [0, 1]$, calculée sur l'apprentissage puis appliquée telle quelle au test.""",
-                r"""### `reshape(X_train.shape[0], -1)`
-- `X_train.shape[0]` : $m$ lignes, une par image.
-- `-1` : dimension déduite par NumPy, $64 \times 64 = 4\,096$ colonnes.
-- `/ X_train.max()` : pixels dans $[0, 1]$ ; le test réutilise le max de l'apprentissage."""],
             "# Experience sur la Normalisation": r"""### Expérience sur la normalisation
 Le coût est tracé dans l'espace des paramètres $(w_1, w_2)$. Multiplier la variable $x_2$ par un facteur $k$ multiplie le gradient selon $w_2$ par $k$ : les courbes de niveau s'étirent en ellipses, le gradient n'est plus orienté vers le minimum et la descente zigzague. Avec des variables de même échelle, les courbes sont presque circulaires et la descente va droit au minimum.""",
         },
