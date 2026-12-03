@@ -92,16 +92,16 @@ Les $m$ images empilées forment la matrice $X$, une ligne par image et une colo
 $$\underbrace{\begin{bmatrix} x^{(1)}_1 & x^{(1)}_2 & \cdots & x^{(1)}_{4096} \\ x^{(2)}_1 & x^{(2)}_2 & \cdots & x^{(2)}_{4096} \\ \vdots & \vdots & \ddots & \vdots \\ x^{(m)}_1 & x^{(m)}_2 & \cdots & x^{(m)}_{4096} \end{bmatrix}}_{X \,:\, (m,\ 4096)} \underbrace{\begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_{4096} \end{bmatrix}}_{W \,:\, (4096,\ 1)} + \; b \;=\; \underbrace{\begin{bmatrix} z^{(1)} \\ z^{(2)} \\ \vdots \\ z^{(m)} \end{bmatrix}}_{Z \,:\, (m,\ 1)}$$
 
 Contrôle : `X_train_reshape.shape` vaut $(m, 4096)$ et `W.shape` vaut $(4096, 1)$.""",
-            "X_test_reshape =": r"""### Pourquoi normaliser ?
-Sans normalisation, $z = \sum_{j=1}^{4096} w_j x_j + b$ additionne $4\,096$ termes avec $x_j \in [0, 255]$ et $w_j \sim \mathcal{N}(0, 1)$ : $|z|$ atteint plusieurs milliers.
-
-- **Saturation :** $\sigma(z)$ vaut exactement 0 ou 1 en virgule flottante, donc $\log(a)$ ou $\log(1 - a)$ diverge et le coût devient `inf` ou `nan` (d'où le $\varepsilon$ de la log loss).
-- **Gradient nul :** $\sigma'(z) = a (1 - a) \approx 0$, les paramètres ne bougent presque plus.
-- **Échelles :** $\dfrac{\partial \mathcal{L}}{\partial w_j} = \dfrac{1}{m} \sum_i (a_i - y_i)\, x^{(i)}_j$ est proportionnel à $x_j$ : une variable 255 fois plus grande impose un pas 255 fois plus petit pour rester stable.
-
-Normalisation min-max : $x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}} = \dfrac{x}{255} \in [0, 1]$, calculée sur l'apprentissage puis appliquée telle quelle au test.""",
-            "# Experience sur la Normalisation": r"""### Expérience sur la normalisation
-Le coût est tracé dans l'espace des paramètres $(w_1, w_2)$. Multiplier la variable $x_2$ par un facteur $k$ multiplie le gradient selon $w_2$ par $k$ : les courbes de niveau s'étirent en ellipses, le gradient n'est plus orienté vers le minimum et la descente zigzague. Avec des variables de même échelle, les courbes sont presque circulaires et la descente va droit au minimum.""",
+            "X[:, 1] = X[:, 1]": r"""> **Note : Raison de normaliser**
+> Sans normalisation, $z = \sum_{j=1}^{4096} w_j x_j + b$ additionne $4\,096$ termes avec $x_j \in [0, 255]$ et $w_j \sim \mathcal{N}(0, 1)$ : $|z|$ atteint plusieurs milliers.
+>
+> - **Saturation :** $\sigma(z)$ vaut exactement 0 ou 1 en virgule flottante, donc $\log(a)$ ou $\log(1 - a)$ diverge et le coût devient `inf` ou `nan` (d'où le $\varepsilon$ de la log loss).
+> - **Gradient nul :** $\sigma'(z) = a (1 - a) \approx 0$, les paramètres ne bougent presque plus.
+> - **Échelles :** $\dfrac{\partial \mathcal{L}}{\partial w_j} = \dfrac{1}{m} \sum_i (a_i - y_i)\, x^{(i)}_j$ est proportionnel à $x_j$ : une variable 255 fois plus grande impose un pas 255 fois plus petit pour rester stable.
+>
+> Normalisation min-max : $x' = \dfrac{x - x_{\min}}{x_{\max} - x_{\min}} = \dfrac{x}{255} \in [0, 1]$, calculée sur l'apprentissage puis appliquée telle quelle au test.""",
+            "history, b, Loss, Params1, Params2 = artificial_neuron_2": r"""> **Note : Expérience sur la normalisation.**
+> Le coût est tracé dans l'espace des paramètres $(w_1, w_2)$. Multiplier la variable $x_2$ par un facteur $k$ multiplie le gradient selon $w_2$ par $k$ : les courbes de niveau s'étirent en ellipses, le gradient n'est plus orienté vers le minimum et la descente zigzague. Avec des variables de même échelle, les courbes sont presque circulaires et la descente va droit au minimum.""",
         },
         "exercises": [
             "Relever le score final sur l'apprentissage et sur le test. Le modèle généralise-t-il ?",
@@ -231,6 +231,8 @@ def clean_cell(cell, cell_id):
 
 def note_markdown(note):
     """Render '### Title\\nbody' as a quoted note block: '> **Note : Title.** body'."""
+    if note.lstrip().startswith(">"):
+        return note.strip()
     title, _, body = note.strip().partition("\n")
     title = title.lstrip("#").strip()
     if not title.endswith(("?", "!", ".")):
@@ -240,9 +242,11 @@ def note_markdown(note):
 
 
 def code_cells(path, prefix):
-    """Cells of the video code kept in the TD notebook (generated cells removed)."""
+    """Cells kept in the TD notebook: video code and user-added cells (generated cells removed)."""
     nb = json.loads(path.read_text(encoding="utf-8"))
-    return [c for c in nb["cells"] if c.get("id", "").startswith(f"{prefix}-cell-")]
+    generated = (f"{prefix}-colab", f"{prefix}-intro", f"{prefix}-theory", f"{prefix}-note-",
+                 f"{prefix}-stop", f"{prefix}-exercises")
+    return [c for c in nb["cells"] if not c.get("id", "").startswith(generated)]
 
 
 def build(index, session):
