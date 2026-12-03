@@ -13,3 +13,4 @@ scikit-learn
 tqdm
 h5py
 tensorflow
+imageio-ffmpeg
